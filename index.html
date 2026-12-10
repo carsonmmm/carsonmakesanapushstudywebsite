@@ -580,6 +580,25 @@ body{background:
   .hero-stat{min-width:0;flex:1 1 40%}
   .quiz-opt{padding:12px}
 }
+
+/* video player */
+.vid-thumb{position:relative;overflow:hidden;background:#000;height:auto!important;aspect-ratio:16/9}
+.vid-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.vid-card:hover .vid-thumb img{transform:scale(1.05)}
+.vid-play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.6);
+  color:#fff;display:grid;place-items:center;font-size:1.2rem;padding-left:4px;transition:all .2s;border:2px solid rgba(255,255,255,.8)}
+.vid-card:hover .vid-play{background:#e62117;border-color:#e62117;transform:scale(1.08)}
+.vid-len{position:absolute;right:7px;bottom:7px;background:rgba(0,0,0,.8);color:#fff;font-size:.68rem;font-weight:600;
+  padding:1px 6px;border-radius:4px;font-family:'IBM Plex Mono',monospace}
+.vid-seen{position:absolute;left:7px;top:7px;background:var(--green);color:#000;font-size:.64rem;font-weight:700;padding:2px 7px;border-radius:99px}
+.vid-card.playing{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-glow)}
+.vid-ext{font-size:.7rem;color:var(--text2);text-decoration:none;font-weight:600}
+.vid-ext:hover{color:var(--red)}
+.vid-player-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;
+  margin-bottom:16px;box-shadow:var(--sh2);scroll-margin-top:66px}
+.vid-frame{position:relative;aspect-ratio:16/9;background:#000}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-player-info{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -588,23 +607,23 @@ body{background:
 <nav id="nav">
   <div class="logo" onclick="go('home')" title="Home"><span class="logo-mark">🦅</span><span class="logo-text">APUSH <em>Hub</em></span></div>
   <div class="nav-scroll">
-    <button class="nav-btn" data-page="home" onclick="go(\'home\')">🏠 Home</button>
-    <button class="nav-btn" data-page="dash" onclick="go(\'dash\')">📊 Dashboard</button>
-    <button class="nav-btn" data-page="fc" onclick="go(\'fc\')">🃏 Flashcards</button>
-    <button class="nav-btn" data-page="quiz" onclick="go(\'quiz\')">📝 Quiz</button>
-    <button class="nav-btn" data-page="tl" onclick="go(\'tl\')">📅 Timeline</button>
-    <button class="nav-btn" data-page="match" onclick="go(\'match\')">🔗 Match</button>
-    <button class="nav-btn" data-page="dbq" onclick="go(\'dbq\')">✍️ DBQ/LEQ</button>
-    <button class="nav-btn" data-page="boss" onclick="go(\'boss\')">🏆 Boss</button>
-    <button class="nav-btn" data-page="ws" onclick="go(\'ws\')">🎯 Weak Spots</button>
-    <button class="nav-btn" data-page="fig" onclick="go(\'fig\')">👤 Figures</button>
-    <button class="nav-btn" data-page="scotus" onclick="go(\'scotus\')">⚖️ SCOTUS</button>
-    <button class="nav-btn" data-page="comp" onclick="go(\'comp\')">⚡ Compare</button>
-    <button class="nav-btn" data-page="cs" onclick="go(\'cs\')">📄 Cheat Sheet</button>
-    <button class="nav-btn" data-page="notes" onclick="go(\'notes\')">📓 Notes</button>
-    <button class="nav-btn" data-page="myc" onclick="go(\'myc\')">✏️ My Cards</button>
-    <button class="nav-btn" data-page="vids" onclick="go(\'vids\')">🎬 Videos</button>
-    <button class="nav-btn" data-page="srch" onclick="go(\'srch\')">🔍 Search</button>
+    <button class="nav-btn" data-page="home" onclick="go('home')">🏠 Home</button>
+    <button class="nav-btn" data-page="dash" onclick="go('dash')">📊 Dashboard</button>
+    <button class="nav-btn" data-page="fc" onclick="go('fc')">🃏 Flashcards</button>
+    <button class="nav-btn" data-page="quiz" onclick="go('quiz')">📝 Quiz</button>
+    <button class="nav-btn" data-page="tl" onclick="go('tl')">📅 Timeline</button>
+    <button class="nav-btn" data-page="match" onclick="go('match')">🔗 Match</button>
+    <button class="nav-btn" data-page="dbq" onclick="go('dbq')">✍️ DBQ/LEQ</button>
+    <button class="nav-btn" data-page="boss" onclick="go('boss')">🏆 Boss</button>
+    <button class="nav-btn" data-page="ws" onclick="go('ws')">🎯 Weak Spots</button>
+    <button class="nav-btn" data-page="fig" onclick="go('fig')">👤 Figures</button>
+    <button class="nav-btn" data-page="scotus" onclick="go('scotus')">⚖️ SCOTUS</button>
+    <button class="nav-btn" data-page="comp" onclick="go('comp')">⚡ Compare</button>
+    <button class="nav-btn" data-page="cs" onclick="go('cs')">📄 Cheat Sheet</button>
+    <button class="nav-btn" data-page="notes" onclick="go('notes')">📓 Notes</button>
+    <button class="nav-btn" data-page="myc" onclick="go('myc')">✏️ My Cards</button>
+    <button class="nav-btn" data-page="vids" onclick="go('vids')">🎬 Videos</button>
+    <button class="nav-btn" data-page="srch" onclick="go('srch')">🔍 Search</button>
   </div>
   <div class="nav-end">
     <button class="icon-btn" onclick="openKB()" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">⌨️</button>
@@ -635,7 +654,7 @@ body{background:
     <div class="home-card" style="--accent:#f06060" onclick="go('ws')"><div class="hc-icon">🎯</div><div class="hc-title">Weak Spots</div><div class="hc-desc">Drill what you miss</div></div>
     <div class="home-card" style="--accent:#a78bfa" onclick="go('myc')"><div class="hc-icon">✏️</div><div class="hc-title">My Cards</div><div class="hc-desc">Custom flashcards</div></div>
     <div class="home-card" style="--accent:#3dd68c" onclick="go('notes')"><div class="hc-icon">📓</div><div class="hc-title">Notes</div><div class="hc-desc">Auto-saved by period</div></div>
-    <div class="home-card" style="--accent:#fb923c" onclick="go('vids')"><div class="hc-icon">🎬</div><div class="hc-title">Videos</div><div class="hc-desc">Review by period</div></div>
+    <div class="home-card" style="--accent:#fb923c" onclick="go('vids')"><div class="hc-icon">🎬</div><div class="hc-title">Videos</div><div class="hc-desc">Watch right in the browser</div></div>
   </div>
 
   <div class="home-section-label">Practice</div>
@@ -801,7 +820,7 @@ body{background:
 <!-- VIDEOS -->
 <div id="vids" class="page">
   <div class="page-title">Review Videos</div>
-  <div class="page-sub">The best APUSH channels, curated by period.</div>
+  <div class="page-sub">30 hand-picked reviews from Heimler's History, Crash Course, Maximum Insight and more. Click to watch right here.</div>
   <div class="period-filter" id="vids-filter"></div>
   <div id="vids-content"></div>
 </div>
@@ -1562,23 +1581,38 @@ const CS_DATA = [
 // ═══════════════════════════════════════════════════════
 // DATA — VIDEOS
 // ═══════════════════════════════════════════════════════
+// id = real YouTube video ID (all verified to exist and allow embedding)
 const VIDEOS = [
-  {p:'P1&2',ch:'HEIMLER\'S HISTORY',ti:'APUSH Period 1 & 2 Review (1491–1754)',de:'Fast, comprehensive review of colonization, Salutary Neglect, and colonial tensions.',url:'https://www.youtube.com/results?search_query=heimler+history+apush+period+1+2',th:'🎬'},
-  {p:'P1&2',ch:'TOM RICHEY',ti:'Colonial America Complete Review',de:'All three colonial regions, labor systems, and the Great Awakening.',url:'https://www.youtube.com/results?search_query=tom+richey+apush+colonial+america+review',th:'📺'},
-  {p:'P3',ch:'HEIMLER\'S HISTORY',ti:'APUSH Period 3 — Revolution & New Republic',de:'Causes of Revolution, Articles of Confederation, Constitution, and early republic debates.',url:'https://www.youtube.com/results?search_query=heimler+history+apush+period+3+revolution',th:'🎬'},
-  {p:'P3',ch:'CRASH COURSE US HISTORY',ti:'The Constitution, Articles & Federalism',de:'John Green on the founding documents and the Federalist vs. Anti-Federalist debate.',url:'https://www.youtube.com/results?search_query=crash+course+us+history+constitution+federalism',th:'📺'},
-  {p:'P4',ch:'HEIMLER\'S HISTORY',ti:'APUSH Period 4 Review (1800–1848)',de:'Market Revolution, Age of Reform, Jacksonian Democracy, Indian Removal.',url:'https://www.youtube.com/results?search_query=heimler+history+apush+period+4',th:'🎬'},
-  {p:'P4',ch:'TOM RICHEY',ti:'The Market Revolution & Antebellum Reform',de:'How industrialization shaped American society and sparked the reform movements.',url:'https://www.youtube.com/results?search_query=tom+richey+market+revolution+apush',th:'📺'},
-  {p:'P5',ch:'HEIMLER\'S HISTORY',ti:'APUSH Period 5 — Manifest Destiny to Civil War',de:'Road to Civil War, the war itself, and Reconstruction — all the key turning points.',url:'https://www.youtube.com/results?search_query=heimler+history+apush+period+5+civil+war',th:'🎬'},
-  {p:'P5',ch:'CRASH COURSE US HISTORY',ti:'The Civil War & Reconstruction',de:'John Green on why the Civil War happened and why Reconstruction failed.',url:'https://www.youtube.com/results?search_query=crash+course+us+history+civil+war+reconstruction',th:'📺'},
-  {p:'P6',ch:'HEIMLER\'S HISTORY',ti:'APUSH Period 6 — The Gilded Age (1865–1898)',de:'Industrialization, monopolies, labor unions, Populism, and the limits of democracy.',url:'https://www.youtube.com/results?search_query=heimler+history+apush+period+6+gilded+age',th:'🎬'},
-  {p:'P6',ch:'TOM RICHEY',ti:'The Gilded Age, Populism & Labor Unions',de:'Rockefeller, Carnegie, Gompers, and the farmers\' revolt — all APUSH exam favorites.',url:'https://www.youtube.com/results?search_query=tom+richey+gilded+age+apush',th:'📺'},
-  {p:'P7',ch:'HEIMLER\'S HISTORY',ti:'APUSH Period 7 — America on the World Stage',de:'Imperialism, Progressive Era, WWI, the Roaring 20s, Great Depression, and WWII.',url:'https://www.youtube.com/results?search_query=heimler+history+apush+period+7',th:'🎬'},
-  {p:'P7',ch:'CRASH COURSE US HISTORY',ti:'The Progressive Era, WWI & the New Deal',de:'Three crucial eras covered with Crash Course\'s signature clarity.',url:'https://www.youtube.com/results?search_query=crash+course+us+history+progressive+era+wwi+new+deal',th:'📺'},
-  {p:'P8&9',ch:'HEIMLER\'S HISTORY',ti:'APUSH Period 8 & 9 — Modern America',de:'Cold War, Civil Rights Movement, Vietnam, Nixon, Reagan Revolution, and 9/11.',url:'https://www.youtube.com/results?search_query=heimler+history+apush+period+8+9+cold+war',th:'🎬'},
-  {p:'P8&9',ch:'TOM RICHEY',ti:'The Civil Rights Movement Complete Review',de:'Montgomery to Black Power — strategies, key figures, legislation, and resistance.',url:'https://www.youtube.com/results?search_query=tom+richey+civil+rights+movement+apush+review',th:'📺'},
-  {p:'All',ch:'MARCO LEARNING',ti:'APUSH Full Exam Review — All 9 Periods',de:'Complete review designed specifically for last-minute APUSH exam prep.',url:'https://www.youtube.com/results?search_query=marco+learning+apush+full+review+all+periods',th:'🎬'},
-  {p:'All',ch:'ADAM NORRIS',ti:'APUSH Key Concepts & Thematic Review',de:'Thematic connections across all periods — perfect for DBQ/LEQ complexity points.',url:'https://www.youtube.com/results?search_query=adam+norris+apush+review+key+concepts',th:'📺'},
+  {p:'P1&2',id:'fTv4S1q7p_c',ch:'Heimler\'s History',ti:'APUSH Unit 1 Review — Period 1 (1491–1607)',len:'24:43',de:'Native societies, European exploration, the Columbian Exchange and Spanish colonization.'},
+  {p:'P1&2',id:'t0wIU4R0MhI',ch:'Heimler\'s History',ti:'APUSH Unit 2 Review — Period 2 (1607–1754)',len:'32:55',de:'English, French and Dutch colonies, labor systems, and colonial society.'},
+  {p:'P1&2',id:'6E9WU9TGrec',ch:'Crash Course',ti:'The Black Legend, Native Americans, and Spaniards',len:'11:20',de:'Crash Course US History #1 — Spanish conquest and its impact on Native peoples.'},
+  {p:'P1&2',id:'o69TvQqyGdg',ch:'Crash Course',ti:'Colonizing America',len:'12:26',de:'Crash Course US History #2 — Jamestown, Plymouth and early English settlement.'},
+  {p:'P3',id:'1oNumKYNUaE',ch:'Heimler\'s History',ti:'APUSH Unit 3 Review — Period 3 (1754–1800)',len:'36:27',de:'French and Indian War, the Revolution, the Articles, the Constitution and the early republic.'},
+  {p:'P3',id:'bO7FQsCcbD8',ch:'Crash Course',ti:'The Constitution, the Articles, and Federalism',len:'13:04',de:'Crash Course US History #8 — why the Articles failed and how the Constitution was built.'},
+  {p:'P3',id:'mjlmcPnEBfw',ch:'AP United States History',ti:'APUSH Period 3 Speed Review',len:'8:18',de:'Quick hit of every Period 3 key concept — great right before a test.'},
+  {p:'P4',id:'kO5cfLxN44Y',ch:'Heimler\'s History',ti:'APUSH Unit 4 Review — Period 4 (1800–1848)',len:'40:03',de:'Jeffersonian and Jacksonian democracy, the Market Revolution and the Age of Reform.'},
+  {p:'P4',id:'RNftCCwAol0',ch:'Crash Course',ti:'The Market Revolution',len:'14:11',de:'Crash Course US History #12 — canals, factories and how the economy transformed.'},
+  {p:'P4',id:'D7B7lNMahXQ',ch:'AP United States History',ti:'APUSH Period 4 Speed Review',len:'6:06',de:'Fast recap of Period 4 — perfect for last-minute review.'},
+  {p:'P5',id:'GFiFCusy75E',ch:'Maximum Insight',ti:'APUSH Unit 5 Review — Period 5 (1844–1877)',len:'18:03',de:'Manifest Destiny, sectional crisis, Civil War and Reconstruction.'},
+  {p:'P5',id:'rY9zHNOjGrs',ch:'Crash Course',ti:'The Civil War, Part I',len:'12:01',de:'Crash Course US History #20 — causes, strategy and the early war.'},
+  {p:'P5',id:'nowsS7pMApI',ch:'Crash Course',ti:'Reconstruction and 1876',len:'13:00',de:'Crash Course US History #22 — what Reconstruction tried to do and why it ended.'},
+  {p:'P5',id:'9vxpwXx0iuE',ch:'Heimler\'s History',ti:'Reconstruction (Unit 5 Topic 10)',len:'8:06',de:'Focused APUSH review of Reconstruction policies and their failure.'},
+  {p:'P6',id:'01X0xrxbmqI',ch:'Adam Norris',ti:'APUSH Review: Period 6 in 10 Minutes',len:'10:47',de:'The Gilded Age, industrialization, the West and labor — condensed.'},
+  {p:'P6',id:'mn3-S4FHW5U',ch:'Maximum Insight',ti:'APUSH Unit 6 Review — Period 6 (1865–1898)',len:'24:56',de:'Full Period 6 review: industry, immigration, urbanization and Populism.'},
+  {p:'P6',id:'Spgdy3HkcSs',ch:'Crash Course',ti:'Gilded Age Politics',len:'13:51',de:'Crash Course US History #26 — machines, corruption and reform.'},
+  {p:'P6',id:'nv4MQgTtm5o',ch:'Heimler\'s History',ti:'The Rise of Industrial Capitalism (Unit 6 Topic 6)',len:'6:06',de:'Carnegie, Rockefeller, integration and laissez-faire.'},
+  {p:'P7',id:'j7v3_wmnEfI',ch:'Maximum Insight',ti:'APUSH Unit 7 Review — Period 7 (1890–1945)',len:'27:39',de:'Imperialism, the Progressive Era, WWI, the 1920s, the Depression and WWII.'},
+  {p:'P7',id:'0re-kW3fjdc',ch:'Heimler\'s History',ti:'The Progressive Era (Unit 7 Topic 4)',len:'9:28',de:'Muckrakers, reformers and the Progressive presidents.'},
+  {p:'P7',id:'GCQfMWAikyU',ch:'Crash Course',ti:'The Great Depression',len:'14:27',de:'Crash Course US History #33 — what caused the crash and how it spread.'},
+  {p:'P7',id:'6bMq9Ek6jnA',ch:'Crash Course',ti:'The New Deal',len:'14:57',de:'Crash Course US History #34 — FDR\'s programs and their lasting impact.'},
+  {p:'P8&9',id:'DNOs1lHnHho',ch:'Maximum Insight',ti:'APUSH Unit 8 Review — Period 8 (1945–1980)',len:'26:33',de:'Cold War, civil rights, the Great Society, Vietnam and the 1970s.'},
+  {p:'P8&9',id:'CHTZJvj_yMU',ch:'Maximum Insight',ti:'APUSH Unit 9 Review — Period 9 (1980–Present)',len:'10:42',de:'Reagan, the end of the Cold War, globalization and 9/11.'},
+  {p:'P8&9',id:'9C72ISMF_D0',ch:'Crash Course',ti:'The Cold War',len:'13:34',de:'Crash Course US History #37 — containment, the arms race and the Red Scare.'},
+  {p:'P8&9',id:'S64zRnnn4Po',ch:'Crash Course',ti:'Civil Rights and the 1950s',len:'11:58',de:'Crash Course US History #39 — Brown v. Board, Montgomery and the early movement.'},
+  {p:'P8&9',id:'NvwTfCaWK8s',ch:'Heimler\'s History',ti:'Ronald Reagan and Conservatism (Unit 9 Topic 2)',len:'6:35',de:'The New Right, Reaganomics and the conservative turn.'},
+  {p:'All',id:'7zGAMelb3YM',ch:'AP United States History',ti:'APUSH in 30 Minutes',len:'30:58',de:'The whole course at a sprint — ideal the night before the exam.'},
+  {p:'All',id:'PSUfzvUOVQ0',ch:'Maximum Insight',ti:'APUSH Entire Course Review',len:'2:36:50',de:'Every period, every key concept — a full cram session.'},
+  {p:'All',id:'72hLD9XhgJw',ch:'Heimler\'s History',ti:'APUSH Live Stream Review — Units 1–5',len:'3:57:39',de:'Heimler\'s marathon live review of the first half of the course.'},
 ];
 
 // ═══════════════════════════════════════════════════════
@@ -2598,24 +2632,81 @@ function deleteMyCard(i) {
 // ═══════════════════════════════════════════════════════
 // VIDEOS
 // ═══════════════════════════════════════════════════════
-function initVids() { buildFilter('vids-filter', p => renderVids(p)); renderVids('All'); }
+let vidPeriod = 'All', vidList = [], vidCur = -1;
+const vidWatched = new Set(JSON.parse(localStorage.getItem('apush-vwatched') || '[]'));
 
-function renderVids(period) {
-  const list = period === 'All' ? VIDEOS : VIDEOS.filter(v => v.p === period || v.p === 'All');
+function initVids() {
+  buildFilter('vids-filter', p => { vidPeriod = p; renderVids(); });
+  document.querySelectorAll('#vids-filter .pf-btn').forEach(b => b.classList.toggle('on', b.textContent === vidPeriod));
+  renderVids();
+}
+
+function ytUrl(id) { return 'https://www.youtube.com/watch?v=' + id; }
+
+function renderVids() {
+  vidList = vidPeriod === 'All' ? VIDEOS : VIDEOS.filter(v => v.p === vidPeriod || v.p === 'All');
+  vidCur = -1;
   document.getElementById('vids-content').innerHTML = `
+    <div id="vid-player"></div>
     <div class="vid-grid">
-      ${list.map(v => `
-        <div class="vid-card" onclick="window.open('${v.url}','_blank')">
-          <div class="vid-thumb">${v.th}</div>
+      ${vidList.map((v, i) => `
+        <div class="vid-card" role="button" tabindex="0" onclick="playVid(${i})" onkeydown="if(event.key==='Enter')playVid(${i})" id="vcard${i}">
+          <div class="vid-thumb">
+            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+            <span class="vid-play">▶</span>
+            <span class="vid-len">${v.len}</span>
+            ${vidWatched.has(v.id) ? '<span class="vid-seen">✓ Watched</span>' : ''}
+          </div>
           <div class="vid-body">
-            <div class="vid-channel">${v.ch}</div>
-            <div class="vid-title">${v.ti}</div>
-            <div class="vid-desc">${v.de}</div>
-            <span class="vid-badge">${v.p}</span>
+            <div class="vid-channel">${esc(v.ch)}</div>
+            <div class="vid-title">${esc(v.ti)}</div>
+            <div class="vid-desc">${esc(v.de)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+              <span class="vid-badge" style="margin-top:0">${v.p}</span>
+              <a class="vid-ext" href="${ytUrl(v.id)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">YouTube ↗</a>
+            </div>
           </div>
         </div>`).join('')}
     </div>
-    <div class="info-box" style="margin-top:14px">💡 Links open YouTube search results. <strong>Heimler's History</strong> and <strong>Tom Richey</strong> are the #1 APUSH review channels.</div>`;
+    <div class="info-box" style="margin-top:14px">💡 Click any video to play it right here. If a video won't load (some school networks block embeds), use the <strong>YouTube ↗</strong> link.</div>`;
+}
+
+function playVid(i) {
+  if (i < 0 || i >= vidList.length) return;
+  vidCur = i;
+  const v = vidList[i];
+  vidWatched.add(v.id);
+  localStorage.setItem('apush-vwatched', JSON.stringify([...vidWatched]));
+  document.querySelectorAll('.vid-card.playing').forEach(c => c.classList.remove('playing'));
+  document.getElementById('vcard' + i)?.classList.add('playing');
+  const el = document.getElementById('vid-player');
+  el.innerHTML = `
+    <div class="vid-player-card">
+      <div class="vid-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1"
+          title="${esc(v.ti)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="vid-player-info">
+        <div style="min-width:0">
+          <div class="vid-channel">${esc(v.ch)} · ${v.p} · ${v.len}</div>
+          <div class="vid-title" style="font-size:.95rem">${esc(v.ti)}</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" onclick="playVid(${i-1})" ${i === 0 ? 'disabled' : ''}>← Prev</button>
+          <button class="btn btn-ghost btn-sm" onclick="playVid(${i+1})" ${i === vidList.length - 1 ? 'disabled' : ''}>Next →</button>
+          <a class="btn btn-ghost btn-sm" href="${ytUrl(v.id)}" target="_blank" rel="noopener" style="text-decoration:none">Watch on YouTube ↗</a>
+          <button class="btn btn-ghost btn-sm" onclick="closeVid()" title="Close player">✕</button>
+        </div>
+      </div>
+    </div>`;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeVid() {
+  vidCur = -1;
+  document.getElementById('vid-player').innerHTML = '';
+  document.querySelectorAll('.vid-card.playing').forEach(c => c.classList.remove('playing'));
 }
 
 // ═══════════════════════════════════════════════════════
