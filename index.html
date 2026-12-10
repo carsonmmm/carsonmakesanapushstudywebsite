@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>APUSH Study Hub</title>
+<title>APUSH Study Hub — Free AP US History Review</title>
+<meta name="description" content="Free APUSH study hub: 150+ flashcards, timed quizzes, timelines, match games, DBQ/LEQ thesis trainer, SCOTUS cases, key figures and a printable cheat sheet for Periods 1–9.">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦅</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ── RESET & TOKENS ── */
@@ -354,7 +358,7 @@ textarea.thesis-box:focus{border-color:var(--blue)}
 .cs-events{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
 .cs-event{font-size:.67rem;background:var(--blue-dim);color:var(--blue);
   padding:2px 7px;border-radius:20px;font-weight:600;font-family:'IBM Plex Mono',monospace}
-@media print{#nav,.period-filter,.btn-row,button{display:none!important}
+@media print{#nav,.period-filter,.btn-row,button,.site-footer,#toast-wrap,.kb-hint,.modal-bg{display:none!important}
   .page{display:block!important}#home,#dash,#fc,#quiz,#tl,#match,#dbq,#boss,#ws,#fig,#scotus,#comp,#notes,#myc,#vids,#srch{display:none!important}
   #cs{display:block!important}body{background:#fff!important;color:#000!important}}
 
@@ -459,33 +463,152 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
   .fc-front,.fc-back{padding:20px}
   .fc-wrap{height:250px}
 }
+
+/* ═══════════ v4 VISUAL REFRESH ═══════════ */
+:root{--grad:linear-gradient(135deg,#4f8ef7 0%,#a78bfa 100%);--grad-gold:linear-gradient(135deg,#f5c542 0%,#fb923c 100%)}
+[data-light]{--grad:linear-gradient(135deg,#1d5fc8 0%,#6d28d9 100%);--grad-gold:linear-gradient(135deg,#c8880a 0%,#ea580c 100%)}
+body{background:
+  radial-gradient(900px 500px at 100% -10%,var(--blue-glow),transparent 60%),
+  radial-gradient(700px 400px at -10% 110%,rgba(167,139,250,.08),transparent 60%),
+  var(--bg);background-attachment:fixed}
+#nav{background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.logo{font-size:1.18rem;cursor:pointer;display:flex;align-items:center;gap:6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo em{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .logo-mark{-webkit-text-fill-color:initial;color:initial}
+.nav-scroll{mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:24px}
+.nav-btn.on{background:var(--grad);box-shadow:0 2px 10px var(--blue-glow)}
+.btn-primary{background:var(--grad);box-shadow:0 3px 14px var(--blue-glow)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.page-title{background:linear-gradient(90deg,var(--text) 0%,var(--text) 55%,var(--blue) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.page-sub{margin-top:2px}
+.card,.stat-card,.home-card,.fig-card,.vid-card,.boss-card,.compare-col{backdrop-filter:blur(2px)}
+
+/* home */
+.home-hero{background:
+  radial-gradient(500px 260px at 85% 0%,rgba(167,139,250,.22),transparent 70%),
+  linear-gradient(135deg,var(--blue-dim) 0%,var(--surface) 75%);padding:40px 34px}
+.home-hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-badge{display:inline-block;padding:4px 11px;border-radius:99px;
+  background:var(--surface);border:1px solid var(--border2);font-size:.72rem;font-weight:600;
+  color:var(--text2);margin-bottom:14px;font-family:'IBM Plex Mono',monospace}
+.hero-badge b{color:var(--green)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-stat{background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--border);
+  border-radius:12px;padding:9px 14px;min-width:108px}
+.hero-stat-val{font-family:'Playfair Display',serif;font-size:1.35rem;line-height:1.1;color:var(--text)}
+.hero-stat-label{font-size:.64rem;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.home-section-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text2);margin:22px 0 10px;font-family:'IBM Plex Mono',monospace;display:flex;align-items:center;gap:10px}
+.home-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.home-card{position:relative;overflow:hidden;text-align:left;padding:16px}
+.home-card::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent,var(--blue));opacity:.85}
+.home-card .hc-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;background:color-mix(in srgb,var(--accent,var(--blue)) 16%,transparent);margin-bottom:10px}
+.home-card:hover{border-color:var(--accent,var(--blue))}
+.continue-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;margin-bottom:6px}
+.daily-goal{display:flex;align-items:center;gap:12px}
+.ring{--p:0;width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:conic-gradient(var(--green) calc(var(--p)*1%),var(--surface3) 0);display:grid;place-items:center}
+.ring::after{content:attr(data-label);width:36px;height:36px;border-radius:50%;background:var(--surface);
+  display:grid;place-items:center;font-size:.66rem;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--text)}
+
+/* flashcards */
+.fc-toolbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.toggle-chip{padding:4px 11px;border-radius:99px;border:1px solid var(--border);background:transparent;
+  color:var(--text2);font-size:.72rem;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all .14s}
+.toggle-chip.on{background:var(--purple-dim);border-color:var(--purple);color:var(--purple)}
+.toggle-chip:hover{border-color:var(--purple)}
+.fc-front{border-top:none;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad) border-box;border:1px solid transparent;border-top:3px solid transparent}
+.fc-back{border-top:none;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad-gold) border-box;border:1px solid transparent;border-top:3px solid transparent}
+.fc-text{max-height:180px;overflow-y:auto}
+.fc-mastery-dot{display:inline-flex;gap:3px;margin-top:10px}
+.fc-mastery-dot i{width:7px;height:7px;border-radius:50%;background:var(--surface3);display:block}
+.fc-mastery-dot i.on{background:var(--green)}
+.fc-custom-tag{font-size:.62rem;color:var(--purple);font-weight:700;font-family:'IBM Plex Mono',monospace;margin-left:4px}
+
+/* quiz extras */
+.quiz-setup{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px;font-size:.78rem;color:var(--text2)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.seg button{padding:4px 11px;border:none;background:transparent;color:var(--text2);font-size:.74rem;font-weight:600;cursor:pointer;font-family:'IBM Plex Mono',monospace}
+.seg button.on{background:var(--blue);color:#fff}
+.review-item{border:1px solid var(--border);border-left:3px solid var(--red);border-radius:9px;padding:10px 13px;margin-bottom:8px;background:var(--surface2);text-align:left;font-size:.8rem}
+.review-item .ri-q{font-weight:600;margin-bottom:4px;color:var(--text)}
+.review-item .ri-a{color:var(--green);margin-bottom:3px}
+.review-item .ri-y{color:var(--red);margin-bottom:3px}
+.review-item .ri-e{color:var(--text2)}
+
+/* timeline tap support */
+.tl-event.picked{border-color:var(--purple);background:var(--purple-dim);box-shadow:0 0 0 2px var(--purple-dim)}
+.tl-drop{cursor:pointer}
+
+/* boss */
+.boss-card{cursor:pointer}
+.boss-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--sh2)}
+.boss-card.final{grid-column:1/-1;background:linear-gradient(135deg,var(--purple-dim),var(--surface));border-color:var(--purple)}
+.boss-card.final .boss-period{font-size:1rem}
+
+/* toast */
+#toast-wrap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:9px 16px;border-radius:10px;
+  font-size:.82rem;box-shadow:var(--sh2);animation:toastin .25s ease;font-weight:500}
+.toast.ok{border-color:var(--green)}.toast.err{border-color:var(--red)}
+@keyframes toastin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.on{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r2);padding:22px;max-width:460px;width:100%;box-shadow:var(--sh2);animation:fadeup .2s ease}
+.modal h3{font-family:'Playfair Display',serif;margin-bottom:12px}
+.kb-table{width:100%;font-size:.8rem;border-collapse:collapse}
+.kb-table td{padding:5px 4px;border-bottom:1px solid var(--border);color:var(--text2)}
+.kb-table td:first-child{white-space:nowrap;width:1%;padding-right:14px}
+
+/* footer */
+.site-footer{max-width:980px;margin:10px auto 0;padding:22px 20px 34px;color:var(--text3);font-size:.72rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border)}
+.site-footer a{color:var(--text2);cursor:pointer;text-decoration:underline}
+
+@media(max-width:600px){
+  .home-hero{padding:26px 20px}
+  .logo .logo-text{display:none}
+  .hero-stat{min-width:0;flex:1 1 40%}
+  .quiz-opt{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
-  <div class="logo">APUSH <em>Hub</em></div>
+  <div class="logo" onclick="go('home')" title="Home"><span class="logo-mark">🦅</span><span class="logo-text">APUSH <em>Hub</em></span></div>
   <div class="nav-scroll">
-    <button class="nav-btn" onclick="go('home')">🏠 Home</button>
-    <button class="nav-btn" onclick="go('dash')">📊 Dashboard</button>
-    <button class="nav-btn" onclick="go('fc')">🃏 Flashcards</button>
-    <button class="nav-btn" onclick="go('quiz')">📝 Quiz</button>
-    <button class="nav-btn" onclick="go('tl')">📅 Timeline</button>
-    <button class="nav-btn" onclick="go('match')">🔗 Match</button>
-    <button class="nav-btn" onclick="go('dbq')">✍️ DBQ/LEQ</button>
-    <button class="nav-btn" onclick="go('boss')">🏆 Boss</button>
-    <button class="nav-btn" onclick="go('ws')">🎯 Weak Spots</button>
-    <button class="nav-btn" onclick="go('fig')">👤 Figures</button>
-    <button class="nav-btn" onclick="go('scotus')">⚖️ SCOTUS</button>
-    <button class="nav-btn" onclick="go('comp')">⚡ Compare</button>
-    <button class="nav-btn" onclick="go('cs')">📄 Cheat Sheet</button>
-    <button class="nav-btn" onclick="go('notes')">📓 Notes</button>
-    <button class="nav-btn" onclick="go('myc')">✏️ My Cards</button>
-    <button class="nav-btn" onclick="go('vids')">🎬 Videos</button>
-    <button class="nav-btn" onclick="go('srch')">🔍 Search</button>
+    <button class="nav-btn" data-page="home" onclick="go(\'home\')">🏠 Home</button>
+    <button class="nav-btn" data-page="dash" onclick="go(\'dash\')">📊 Dashboard</button>
+    <button class="nav-btn" data-page="fc" onclick="go(\'fc\')">🃏 Flashcards</button>
+    <button class="nav-btn" data-page="quiz" onclick="go(\'quiz\')">📝 Quiz</button>
+    <button class="nav-btn" data-page="tl" onclick="go(\'tl\')">📅 Timeline</button>
+    <button class="nav-btn" data-page="match" onclick="go(\'match\')">🔗 Match</button>
+    <button class="nav-btn" data-page="dbq" onclick="go(\'dbq\')">✍️ DBQ/LEQ</button>
+    <button class="nav-btn" data-page="boss" onclick="go(\'boss\')">🏆 Boss</button>
+    <button class="nav-btn" data-page="ws" onclick="go(\'ws\')">🎯 Weak Spots</button>
+    <button class="nav-btn" data-page="fig" onclick="go(\'fig\')">👤 Figures</button>
+    <button class="nav-btn" data-page="scotus" onclick="go(\'scotus\')">⚖️ SCOTUS</button>
+    <button class="nav-btn" data-page="comp" onclick="go(\'comp\')">⚡ Compare</button>
+    <button class="nav-btn" data-page="cs" onclick="go(\'cs\')">📄 Cheat Sheet</button>
+    <button class="nav-btn" data-page="notes" onclick="go(\'notes\')">📓 Notes</button>
+    <button class="nav-btn" data-page="myc" onclick="go(\'myc\')">✏️ My Cards</button>
+    <button class="nav-btn" data-page="vids" onclick="go(\'vids\')">🎬 Videos</button>
+    <button class="nav-btn" data-page="srch" onclick="go(\'srch\')">🔍 Search</button>
   </div>
   <div class="nav-end">
-    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="icon-btn" onclick="openKB()" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">⌨️</button>
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
   </div>
 </nav>
 
@@ -494,27 +617,44 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
 <!-- HOME -->
 <div id="home" class="page on">
   <div class="home-hero">
+    <div class="hero-badge">🆕 v4 update · <b>150 flashcards</b> · every Boss period unlocked</div>
     <h1>Study Smarter,<br><span>Ace the Exam.</span></h1>
     <p>Everything you need for APUSH — Periods 1 through 9. All tools, all content, one clean site.</p>
-    <button class="btn btn-primary" onclick="go('fc')">Start Studying →</button>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="go('fc')">Start Studying →</button>
+      <button class="btn btn-ghost" onclick="go('quiz')">📝 Quick Quiz</button>
+      <button class="btn btn-ghost" onclick="randomTool()">🎲 Surprise Me</button>
+    </div>
+    <div class="hero-stats" id="hero-stats"></div>
   </div>
+  <div id="home-continue"></div>
+
+  <div class="home-section-label">Study</div>
   <div class="home-grid">
-    <div class="home-card" onclick="go('dash')"><div class="hc-icon">📊</div><div class="hc-title">Dashboard</div><div class="hc-desc">Track mastery</div></div>
-    <div class="home-card" onclick="go('fc')"><div class="hc-icon">🃏</div><div class="hc-title">Flashcards</div><div class="hc-desc">Spaced repetition</div></div>
-    <div class="home-card" onclick="go('quiz')"><div class="hc-icon">📝</div><div class="hc-title">Quiz</div><div class="hc-desc">Timed MCQ</div></div>
-    <div class="home-card" onclick="go('tl')"><div class="hc-icon">📅</div><div class="hc-title">Timeline</div><div class="hc-desc">Drag & drop order</div></div>
-    <div class="home-card" onclick="go('match')"><div class="hc-icon">🔗</div><div class="hc-title">Match Game</div><div class="hc-desc">Terms & defs</div></div>
-    <div class="home-card" onclick="go('dbq')"><div class="hc-icon">✍️</div><div class="hc-title">DBQ/LEQ</div><div class="hc-desc">Thesis trainer</div></div>
-    <div class="home-card" onclick="go('boss')"><div class="hc-icon">🏆</div><div class="hc-title">Boss Challenge</div><div class="hc-desc">Unlock periods</div></div>
-    <div class="home-card" onclick="go('ws')"><div class="hc-icon">🎯</div><div class="hc-title">Weak Spots</div><div class="hc-desc">Drill what you miss</div></div>
-    <div class="home-card" onclick="go('fig')"><div class="hc-icon">👤</div><div class="hc-title">Key Figures</div><div class="hc-desc">Historical people</div></div>
-    <div class="home-card" onclick="go('scotus')"><div class="hc-icon">⚖️</div><div class="hc-title">SCOTUS</div><div class="hc-desc">Court cases</div></div>
-    <div class="home-card" onclick="go('comp')"><div class="hc-icon">⚡</div><div class="hc-title">Compare</div><div class="hc-desc">Side-by-side</div></div>
-    <div class="home-card" onclick="go('cs')"><div class="hc-icon">📄</div><div class="hc-title">Cheat Sheet</div><div class="hc-desc">Printable summary</div></div>
-    <div class="home-card" onclick="go('notes')"><div class="hc-icon">📓</div><div class="hc-title">Notes</div><div class="hc-desc">Auto-saved by period</div></div>
-    <div class="home-card" onclick="go('myc')"><div class="hc-icon">✏️</div><div class="hc-title">My Cards</div><div class="hc-desc">Custom flashcards</div></div>
-    <div class="home-card" onclick="go('vids')"><div class="hc-icon">🎬</div><div class="hc-title">Videos</div><div class="hc-desc">Review by period</div></div>
-    <div class="home-card" onclick="go('srch')"><div class="hc-icon">🔍</div><div class="hc-title">Search</div><div class="hc-desc">Find anything fast</div></div>
+    <div class="home-card" style="--accent:#4f8ef7" onclick="go('fc')"><div class="hc-icon">🃏</div><div class="hc-title">Flashcards</div><div class="hc-desc">150 cards · spaced repetition</div></div>
+    <div class="home-card" style="--accent:#f06060" onclick="go('ws')"><div class="hc-icon">🎯</div><div class="hc-title">Weak Spots</div><div class="hc-desc">Drill what you miss</div></div>
+    <div class="home-card" style="--accent:#a78bfa" onclick="go('myc')"><div class="hc-icon">✏️</div><div class="hc-title">My Cards</div><div class="hc-desc">Custom flashcards</div></div>
+    <div class="home-card" style="--accent:#3dd68c" onclick="go('notes')"><div class="hc-icon">📓</div><div class="hc-title">Notes</div><div class="hc-desc">Auto-saved by period</div></div>
+    <div class="home-card" style="--accent:#fb923c" onclick="go('vids')"><div class="hc-icon">🎬</div><div class="hc-title">Videos</div><div class="hc-desc">Review by period</div></div>
+  </div>
+
+  <div class="home-section-label">Practice</div>
+  <div class="home-grid">
+    <div class="home-card" style="--accent:#4f8ef7" onclick="go('quiz')"><div class="hc-icon">📝</div><div class="hc-title">Quiz</div><div class="hc-desc">Timed or untimed MCQ</div></div>
+    <div class="home-card" style="--accent:#f5c542" onclick="go('boss')"><div class="hc-icon">🏆</div><div class="hc-title">Boss Challenge</div><div class="hc-desc">All periods + Final Boss</div></div>
+    <div class="home-card" style="--accent:#3dd68c" onclick="go('tl')"><div class="hc-icon">📅</div><div class="hc-title">Timeline</div><div class="hc-desc">Drag or tap to order</div></div>
+    <div class="home-card" style="--accent:#a78bfa" onclick="go('match')"><div class="hc-icon">🔗</div><div class="hc-title">Match Game</div><div class="hc-desc">Terms & defs</div></div>
+    <div class="home-card" style="--accent:#f06060" onclick="go('dbq')"><div class="hc-icon">✍️</div><div class="hc-title">DBQ/LEQ</div><div class="hc-desc">Thesis trainer</div></div>
+  </div>
+
+  <div class="home-section-label">Reference</div>
+  <div class="home-grid">
+    <div class="home-card" style="--accent:#f5c542" onclick="go('fig')"><div class="hc-icon">👤</div><div class="hc-title">Key Figures</div><div class="hc-desc">Historical people</div></div>
+    <div class="home-card" style="--accent:#4f8ef7" onclick="go('scotus')"><div class="hc-icon">⚖️</div><div class="hc-title">SCOTUS</div><div class="hc-desc">Court cases</div></div>
+    <div class="home-card" style="--accent:#a78bfa" onclick="go('comp')"><div class="hc-icon">⚡</div><div class="hc-title">Compare</div><div class="hc-desc">Side-by-side</div></div>
+    <div class="home-card" style="--accent:#3dd68c" onclick="go('cs')"><div class="hc-icon">📄</div><div class="hc-title">Cheat Sheet</div><div class="hc-desc">Printable summary</div></div>
+    <div class="home-card" style="--accent:#fb923c" onclick="go('dash')"><div class="hc-icon">📊</div><div class="hc-title">Dashboard</div><div class="hc-desc">Track mastery</div></div>
+    <div class="home-card" style="--accent:#f06060" onclick="go('srch')"><div class="hc-icon">🔍</div><div class="hc-title">Search</div><div class="hc-desc">Find anything fast</div></div>
   </div>
 </div>
 
@@ -530,6 +670,11 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
   <div class="page-title">Flashcards</div>
   <div class="page-sub"><kbd>Space</kbd> flip &nbsp; <kbd>← →</kbd> navigate &nbsp; <kbd>G</kbd> got it &nbsp; <kbd>A</kbd> again</div>
   <div class="period-filter" id="fc-filter"></div>
+  <div class="fc-toolbar">
+    <button class="toggle-chip" id="fc-rev" onclick="fcToggle('reverse')" title="Show the answer side first">🔄 Answer first</button>
+    <button class="toggle-chip" id="fc-hidem" onclick="fcToggle('hideMastered')" title="Skip cards you've already mastered">🙈 Hide mastered</button>
+    <button class="toggle-chip" id="fc-mine" onclick="fcToggle('mineOnly')" title="Only show your custom cards">✏️ My cards only</button>
+  </div>
   <div class="fc-area">
     <div class="fc-counter" id="fc-counter">Card 1 of —</div>
     <div class="pbar-wrap" style="width:100%;max-width:580px;margin-bottom:9px">
@@ -541,7 +686,8 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
           <div class="fc-label">Question</div>
           <div class="fc-period-badge" id="fc-period-badge">—</div>
           <div class="fc-text" id="fc-front-text">Loading…</div>
-          <div class="fc-hint">Click or press Space to reveal answer</div>
+          <div class="fc-mastery-dot" id="fc-dots"></div>
+          <div class="fc-hint">Click, tap, or press Space to flip · swipe to move</div>
         </div>
         <div class="fc-back">
           <div class="fc-label">Answer</div>
@@ -563,7 +709,7 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
 <!-- QUIZ -->
 <div id="quiz" class="page">
   <div class="page-title">Multiple Choice Quiz</div>
-  <div class="page-sub">30 seconds per question. Scores saved to your dashboard.</div>
+  <div class="page-sub">Pick your length and timer. Scores are saved to your dashboard and missed questions are reviewed at the end.</div>
   <div class="period-filter" id="quiz-filter"></div>
   <div id="quiz-content"></div>
 </div>
@@ -571,7 +717,7 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
 <!-- TIMELINE -->
 <div id="tl" class="page">
   <div class="page-title">Timeline Builder</div>
-  <div class="page-sub">Drag events into the correct chronological order.</div>
+  <div class="page-sub">Drag events into order — or tap an event, then tap a slot (works on phones).</div>
   <div class="period-filter" id="tl-filter"></div>
   <div id="tl-content"></div>
 </div>
@@ -594,7 +740,7 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
 <!-- BOSS -->
 <div id="boss" class="page">
   <div class="page-title">Period Boss Challenge</div>
-  <div class="page-sub">Score 80%+ on each period to unlock the next.</div>
+  <div class="page-sub">Every period is unlocked — take them in any order. Score 80%+ to clear a period, then face the Final Boss.</div>
   <div id="boss-content"></div>
 </div>
 
@@ -663,11 +809,32 @@ mark{background:var(--gold-dim);color:var(--gold);border-radius:3px;padding:0 2p
 <!-- SEARCH -->
 <div id="srch" class="page">
   <div class="page-title">Search</div>
-  <div class="page-sub">Search across all flashcards, figures, SCOTUS cases, and comparisons. Press <kbd>/</kbd> anywhere.</div>
+  <div class="page-sub">Search across flashcards, quiz questions, figures, SCOTUS cases, and comparisons. Press <kbd>/</kbd> anywhere.</div>
   <div id="srch-content"></div>
 </div>
 
+<footer class="site-footer">
+  <span>APUSH Study Hub v4 · iloveapush.com · Progress is saved in this browser only.</span>
+  <span><a onclick="openKB()">Keyboard shortcuts</a> · <a onclick="go('dash')">Back up progress</a></span>
+</footer>
 </div><!-- /main -->
+<div id="toast-wrap" aria-live="polite"></div>
+<div class="modal-bg" id="kb-modal" onclick="if(event.target===this)closeKB()">
+  <div class="modal" role="dialog" aria-label="Keyboard shortcuts">
+    <h3>⌨️ Keyboard Shortcuts</h3>
+    <table class="kb-table">
+      <tr><td><kbd>/</kbd></td><td>Search everything</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Show this help</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close dialogs</td></tr>
+      <tr><td><kbd>Space</kbd> / <kbd>Enter</kbd></td><td>Flashcards: flip card</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Flashcards: previous / next</td></tr>
+      <tr><td><kbd>G</kbd> / <kbd>A</kbd></td><td>Flashcards: got it / again</td></tr>
+      <tr><td><kbd>A–D</kbd> or <kbd>1–4</kbd></td><td>Quiz &amp; Boss: pick an answer</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Quiz &amp; Boss: next question</td></tr>
+    </table>
+    <div style="text-align:right;margin-top:14px"><button class="btn btn-primary btn-sm" onclick="closeKB()">Got it</button></div>
+  </div>
+</div>
 
 <div class="kb-hint" id="kb-hint"></div>
 
@@ -718,14 +885,37 @@ function saveS() { localStorage.setItem('apush-s5', JSON.stringify(S)); }
 function getBoss() { return JSON.parse(localStorage.getItem('apush-boss5') || '{}'); }
 function saveBoss(d) { localStorage.setItem('apush-boss5', JSON.stringify(d)); }
 
-function recordQuiz(period, score, total) {
-  S.qhist.unshift({ date: new Date().toLocaleDateString(), period, score, total, pct: Math.round(score / total * 100) });
-  if (S.qhist.length > 30) S.qhist.pop();
+if (!S.daily) S.daily = { date: '', n: 0 };
+const DAILY_GOAL = 25;
+
+// Any study action (flashcard, quiz answer, boss answer) counts toward the streak + daily goal
+function bumpStreak() {
   const today = new Date().toDateString();
   const yesterday = new Date(Date.now() - 86400000).toDateString();
   if (S.streak.date === today) {}
   else if (S.streak.date === yesterday) { S.streak.count++; S.streak.date = today; }
   else { S.streak.count = 1; S.streak.date = today; }
+}
+function logStudy(n = 1) {
+  bumpStreak();
+  const today = new Date().toDateString();
+  if (S.daily.date !== today) S.daily = { date: today, n: 0 };
+  const before = S.daily.n;
+  S.daily.n += n;
+  if (before < DAILY_GOAL && S.daily.n >= DAILY_GOAL) { toast('🎯 Daily goal reached — nice work!', 'ok'); confetti(); }
+  saveS();
+}
+function todayCount() { return S.daily.date === new Date().toDateString() ? S.daily.n : 0; }
+function currentStreak() {
+  const today = new Date().toDateString();
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  return (S.streak.date === today || S.streak.date === yesterday) ? S.streak.count : 0;
+}
+
+function recordQuiz(period, score, total) {
+  S.qhist.unshift({ date: new Date().toLocaleDateString(), period, score, total, pct: Math.round(score / total * 100) });
+  if (S.qhist.length > 30) S.qhist.pop();
+  bumpStreak();
   saveS();
 }
 
@@ -734,24 +924,59 @@ function recordQuiz(period, score, total) {
 // ═══════════════════════════════════════════════════════
 const PAGES = ['home','dash','fc','quiz','tl','match','dbq','boss','ws','fig','scotus','comp','cs','notes','myc','vids','srch'];
 const PAGE_INITS = {
-  dash: initDash, fc: initFC, quiz: initQuiz, tl: initTL,
+  home: initHome, dash: initDash, fc: initFC, quiz: initQuiz, tl: initTL,
   match: initMatch, dbq: initDBQ, boss: initBoss, ws: initWS,
   fig: initFig, scotus: initScotus, comp: initComp, cs: initCS,
   notes: initNotes, myc: initMyC, vids: initVids, srch: initSrch
 };
 let currentPage = 'home';
 
-function go(id) {
-  PAGES.forEach(p => {
-    document.getElementById(p).classList.remove('on');
-  });
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
+const PAGE_NAMES = { home:'Home', dash:'Dashboard', fc:'Flashcards', quiz:'Quiz', tl:'Timeline', match:'Match Game', dbq:'DBQ/LEQ', boss:'Boss Challenge', ws:'Weak Spots', fig:'Key Figures', scotus:'SCOTUS', comp:'Compare', cs:'Cheat Sheet', notes:'Notes', myc:'My Cards', vids:'Videos', srch:'Search' };
+
+function go(id, opts = {}) {
+  if (!PAGES.includes(id)) id = 'home';
+  // stop any running timers from the page we're leaving
+  clearInterval(qTimer); clearInterval(bossTimer); clearInterval(mTimer);
+  PAGES.forEach(p => document.getElementById(p).classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('on', b.dataset.page === id));
   document.getElementById(id).classList.add('on');
   currentPage = id;
-  const idx = PAGES.indexOf(id);
-  if (idx >= 0) document.querySelectorAll('.nav-btn')[idx].classList.add('on');
+  const btn = document.querySelector(`.nav-btn[data-page="${id}"]`);
+  if (btn) btn.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' });
+  if (!opts.noScroll) window.scrollTo({ top: 0 });
+  if (!opts.fromHash && location.hash.slice(1) !== id) history.pushState(null, '', id === 'home' ? location.pathname : '#' + id);
+  document.title = (id === 'home' ? 'APUSH Study Hub — Free AP US History Review' : PAGE_NAMES[id] + ' · APUSH Study Hub');
+  if (id !== 'home' && id !== 'srch') localStorage.setItem('apush-last', id);
   if (PAGE_INITS[id]) PAGE_INITS[id]();
   kbHint(id);
+}
+window.addEventListener('popstate', () => go(location.hash.slice(1) || 'home', { fromHash: true }));
+
+function initHome() {
+  const mastered = FC_DATA.filter(c => (S.mastered[c.q] || 0) >= 2).length;
+  const boss = getBoss();
+  const cleared = BOSS_PERIODS.filter(p => (boss[p] || 0) >= BOSS_PASS).length;
+  const n = todayCount(), pct = Math.min(100, Math.round(n / DAILY_GOAL * 100));
+  document.getElementById('hero-stats').innerHTML = `
+    <div class="hero-stat"><div class="hero-stat-val">${FC_DATA.length}</div><div class="hero-stat-label">Flashcards</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">${mastered}</div><div class="hero-stat-label">Mastered</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">🔥 ${currentStreak()}</div><div class="hero-stat-label">Day streak</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">${cleared}/${BOSS_PERIODS.length}</div><div class="hero-stat-label">Bosses cleared</div></div>`;
+  const last = localStorage.getItem('apush-last');
+  document.getElementById('home-continue').innerHTML = `
+    <div class="continue-card">
+      <div class="daily-goal">
+        <div class="ring" style="--p:${pct}" data-label="${pct}%"></div>
+        <div><div style="font-weight:600;font-size:.88rem">Daily goal: ${Math.min(n, DAILY_GOAL)}/${DAILY_GOAL} reviews</div>
+        <div style="font-size:.74rem;color:var(--text2)">${n >= DAILY_GOAL ? 'Goal complete — keep the streak alive tomorrow! 🎉' : 'Flashcards, quiz and boss answers all count.'}</div></div>
+      </div>
+      ${last && PAGE_NAMES[last] ? `<button class="btn btn-ghost btn-sm" onclick="go('${last}')">↩ Continue: ${PAGE_NAMES[last]}</button>` : ''}
+    </div>`;
+}
+
+function randomTool() {
+  const opts = ['fc','quiz','tl','match','boss','ws','dbq'];
+  go(opts[Math.floor(Math.random() * opts.length)]);
 }
 
 // ═══════════════════════════════════════════════════════
@@ -785,14 +1010,30 @@ function shuffle(arr) {
   return a;
 }
 
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toast(msg, kind = '') {
+  const wrap = document.getElementById('toast-wrap'); if (!wrap) return;
+  const t = document.createElement('div');
+  t.className = 'toast ' + kind; t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2600);
+}
+
+function openKB() { document.getElementById('kb-modal').classList.add('on'); }
+function closeKB() { document.getElementById('kb-modal').classList.remove('on'); }
+
 function hl(text, q) {
-  if (!q || !text) return String(text || '');
-  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return String(text).replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+  const t = esc(text);
+  if (!q) return t;
+  const escaped = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return t.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
 }
 
 // ═══════════════════════════════════════════════════════
-// DATA — FLASHCARDS (55 cards)
+// DATA — FLASHCARDS (150 cards)
 // ═══════════════════════════════════════════════════════
 const FC_DATA = [
   // P1&2
@@ -854,10 +1095,109 @@ const FC_DATA = [
   {p:'P8&9',q:'What was LBJ\'s Great Society?',a:'Medicare/Medicaid, Civil Rights Acts (1964/65/68), Head Start, Job Corps, Voting Rights Act. Most ambitious domestic program since FDR — aimed to eliminate poverty and racial inequality.'},
   {p:'P8&9',q:'What was Nixon\'s détente policy?',a:'Easing Cold War tensions through diplomacy — visiting China (1972, normalizing relations), SALT I arms treaty with USSR. Used China-USSR rivalry to US advantage.'},
   {p:'P8&9',q:'What was the GI Bill (1944) and its effects?',a:'Provided veterans college tuition, low-interest home loans, job training. Created the postwar white middle class and suburbanization. Discriminatory local implementation largely excluded Black veterans.'},
+  // ── v4 additions ──
+  {p:"P1&2",q:"What was the Pueblo Revolt (1680)?",a:"Popé led the Pueblo people to drive the Spanish out of New Mexico for 12 years. When Spain returned, it allowed more cultural and religious accommodation — showing Native resistance could reshape colonial policy."},
+  {p:"P1&2",q:"How did French colonization differ from Spanish and English colonization?",a:"The French built a fur-trade empire with few settlers, relied on alliances and intermarriage with Native peoples, and sent Jesuit missionaries — far less land seizure than the English."},
+  {p:"P1&2",q:"What was the Middle Passage?",a:"The brutal Atlantic crossing of enslaved Africans in the triangular trade. Millions were transported in horrific conditions; an estimated 10–15% died at sea."},
+  {p:"P1&2",q:"What were the Navigation Acts (1651+)?",a:"Mercantilist laws requiring colonial trade to pass through England on English ships. Weakly enforced under salutary neglect; enforcement after 1763 angered colonists."},
+  {p:"P1&2",q:"What was mercantilism?",a:"Economic theory that a nation grows rich by exporting more than it imports and stockpiling gold. Colonies existed to supply raw materials and buy the mother country's finished goods."},
+  {p:"P1&2",q:"What was the Half-Way Covenant (1662)?",a:"Puritan compromise allowing children of baptized but unconverted members partial church membership. Signaled declining religious zeal in New England."},
+  {p:"P1&2",q:"What happened in the Salem Witch Trials (1692)?",a:"Mass hysteria in Salem, MA led to 20 executions. Reflected social tension, religious anxiety, and conflict between commercial and traditional Puritan communities."},
+  {p:"P1&2",q:"What was King Philip's War (1675–76)?",a:"Metacom (King Philip) of the Wampanoag led Native resistance to New England expansion. Devastating for both sides; it broke Native power in southern New England."},
+  {p:"P1&2",q:"What was the significance of the Stono Rebellion (1739)?",a:"Largest slave revolt in the British mainland colonies (South Carolina). Led to harsher slave codes restricting movement, assembly, and education of enslaved people."},
+  {p:"P1&2",q:"What was the Zenger Trial (1735)?",a:"Printer John Peter Zenger was acquitted of libel for criticizing New York's governor because his statements were true. An early step toward freedom of the press."},
+  {p:"P1&2",q:"Why were the Middle Colonies called the 'breadbasket'?",a:"Fertile land in PA, NY, NJ produced surplus wheat and grain for export. They were also the most ethnically and religiously diverse colonies (Quakers, Dutch, Germans)."},
+  {p:"P1&2",q:"What was the Enlightenment's impact on the colonies?",a:"Emphasized reason, natural rights, and social contract (Locke). Influenced leaders like Franklin and Jefferson and supplied the ideology for the Revolution."},
+  {p:"P1&2",q:"What was the House of Burgesses (1619)?",a:"Virginia's elected legislative assembly — the first representative government in English America. Set a precedent for colonial self-rule."},
+  {p:"P1&2",q:"What was the Treaty of Paris (1763) and its result?",a:"Ended the French and Indian War: France lost Canada and lands east of the Mississippi. Britain, deep in debt, began taxing colonists and issued the Proclamation of 1763 — starting the road to revolution."},
+  {p:"P3",q:"What was the Proclamation of 1763?",a:"Britain banned colonial settlement west of the Appalachians to avoid Native conflict (after Pontiac's Rebellion). Colonists who fought for that land resented it."},
+  {p:"P3",q:"What was the Stamp Act (1765) and how did colonists respond?",a:"Direct tax on printed materials. Colonists responded with the Stamp Act Congress, boycotts, and the Sons of Liberty: 'No taxation without representation.' Repealed in 1766."},
+  {p:"P3",q:"What was the Declaratory Act (1766)?",a:"Passed alongside the Stamp Act's repeal; asserted Parliament's right to legislate for the colonies 'in all cases whatsoever.' Showed Britain wasn't backing down on principle."},
+  {p:"P3",q:"What was Common Sense (1776)?",a:"Thomas Paine's pamphlet arguing for independence and against monarchy in plain language. Sold ~500,000 copies and swung public opinion toward independence."},
+  {p:"P3",q:"What was the significance of the French alliance (1778)?",a:"After Saratoga, France openly allied with the US, providing troops, money, and a navy. The French fleet was decisive in trapping Cornwallis at Yorktown (1781)."},
+  {p:"P3",q:"What was the Northwest Ordinance (1787)?",a:"The Articles' greatest success: set up a process for territories to become states, banned slavery in the Northwest Territory, and supported public education."},
+  {p:"P3",q:"What was Shays' Rebellion (1786–87)?",a:"Massachusetts farmers revolted over debts and taxes. The weak national government couldn't respond — convincing leaders to write a stronger Constitution."},
+  {p:"P3",q:"Federalists vs. Anti-Federalists: what was the ratification debate?",a:"Federalists (Hamilton, Madison) backed a strong central government (Federalist Papers). Anti-Federalists feared tyranny and demanded a Bill of Rights, added in 1791."},
+  {p:"P3",q:"What was the Whiskey Rebellion (1794)?",a:"Western PA farmers resisted Hamilton's excise tax on whiskey. Washington led 13,000 militia to crush it — proving the new federal government could enforce its laws."},
+  {p:"P3",q:"What was Jay's Treaty (1794)?",a:"Agreement with Britain to remove forts in the Northwest and avoid war, but gave few concessions on impressment. Deeply unpopular with Democratic-Republicans."},
+  {p:"P3",q:"What was Pinckney's Treaty (1795)?",a:"Treaty with Spain granting the US navigation of the Mississippi River and the right of deposit at New Orleans. Hugely popular with western farmers."},
+  {p:"P3",q:"What was the XYZ Affair (1797–98)?",a:"French agents demanded bribes from US diplomats. Led to the Quasi-War with France and a wave of Federalist popularity: 'Millions for defense, but not one cent for tribute!'"},
+  {p:"P3",q:"What were the Alien and Sedition Acts (1798)?",a:"Federalist laws that made deportation easier and criminalized criticism of the government. Seen as attacks on Democratic-Republicans and free speech; prompted the VA & KY Resolutions."},
+  {p:"P3",q:"What was Republican Motherhood?",a:"Post-Revolution idea that women should raise virtuous, educated citizens for the republic. Expanded women's education but kept them in the domestic sphere."},
+  {p:"P4",q:"What was the Embargo Act (1807)?",a:"Jefferson banned all foreign trade to pressure Britain and France to stop seizing US ships. It devastated the American (especially New England) economy instead."},
+  {p:"P4",q:"What were the causes and results of the War of 1812?",a:"Causes: British impressment, trade restrictions, support for Native resistance (Tecumseh), War Hawks. Results: stalemate (Treaty of Ghent), surge of nationalism, Federalist collapse after the Hartford Convention."},
+  {p:"P4",q:"What was the Era of Good Feelings?",a:"Monroe's presidency (1817–25): one-party rule by Democratic-Republicans and postwar nationalism — though sectional tensions (Missouri Crisis, Panic of 1819) simmered underneath."},
+  {p:"P4",q:"What was McCulloch v. Maryland (1819)?",a:"Marshall ruled states cannot tax the national bank and Congress has implied powers under the Necessary and Proper Clause — strengthening federal supremacy."},
+  {p:"P4",q:"What was the 'Corrupt Bargain' of 1824?",a:"No candidate won an Electoral College majority; the House chose John Quincy Adams, who made Henry Clay Secretary of State. Jackson's supporters cried corruption and organized the Democratic Party."},
+  {p:"P4",q:"What was the Bank War?",a:"Jackson vetoed the recharter of the Second Bank of the US (1832), calling it a tool of elites, and moved federal deposits to 'pet banks.' Contributed to the Panic of 1837."},
+  {p:"P4",q:"What was the Second Great Awakening?",a:"Early 1800s Protestant revival (Charles Finney) emphasizing personal salvation and perfectionism. Fueled reform movements: abolition, temperance, women's rights, prisons, education."},
+  {p:"P4",q:"What was the Seneca Falls Convention (1848)?",a:"First women's rights convention, led by Elizabeth Cady Stanton and Lucretia Mott. The Declaration of Sentiments demanded equality, including the right to vote."},
+  {p:"P4",q:"What was the Lowell System?",a:"Massachusetts textile mills employing young farm women in supervised boardinghouses. An early example of the factory system and of female wage labor in the Market Revolution."},
+  {p:"P4",q:"What was the Erie Canal (1825) and why did it matter?",a:"Linked the Great Lakes to the Hudson River and NYC. Slashed shipping costs, made NYC the nation's commercial hub, and tied the Northwest economically to the Northeast."},
+  {p:"P4",q:"What was Nat Turner's Rebellion (1831)?",a:"Virginia slave revolt that killed ~60 white people. Southern states responded with harsher slave codes and ended debate about gradual emancipation."},
+  {p:"P4",q:"Who was William Lloyd Garrison?",a:"Radical abolitionist who founded The Liberator (1831) and demanded immediate, uncompensated emancipation. Called the Constitution 'a covenant with death.'"},
+  {p:"P4",q:"What was Transcendentalism?",a:"Philosophical movement (Emerson, Thoreau) emphasizing individualism, intuition, and nature over materialism. Thoreau's 'Civil Disobedience' later influenced MLK."},
+  {p:"P4",q:"What was the Monroe Doctrine (1823)?",a:"Declared the Western Hemisphere closed to further European colonization; the US would stay out of European affairs. Initially enforced by the British navy; later the basis for US hemispheric dominance."},
+  {p:"P5",q:"What was the Mexican-American War (1846–48)?",a:"Polk provoked war over the Texas border. The Treaty of Guadalupe Hidalgo gave the US California and the Southwest (Mexican Cession) — and reopened the fight over slavery's expansion."},
+  {p:"P5",q:"What was the Wilmot Proviso (1846)?",a:"Proposed banning slavery in any land won from Mexico. Passed the House repeatedly but failed in the Senate; showed votes splitting along sectional rather than party lines."},
+  {p:"P5",q:"What was the Compromise of 1850?",a:"California admitted as free; popular sovereignty in Utah/New Mexico; slave trade banned in D.C.; a stronger Fugitive Slave Act. The Fugitive Slave Act radicalized many Northerners."},
+  {p:"P5",q:"What was 'Bleeding Kansas'?",a:"Violence between pro- and anti-slavery settlers after the Kansas-Nebraska Act (1854–59), including John Brown's Pottawatomie massacre. Showed popular sovereignty had failed."},
+  {p:"P5",q:"What was the significance of the Republican Party's founding (1854)?",a:"Formed from anti-slavery Whigs, Free-Soilers, and Democrats opposed to slavery's expansion. A purely sectional party, its 1860 win prompted Southern secession."},
+  {p:"P5",q:"What was John Brown's raid on Harpers Ferry (1859)?",a:"Brown tried to seize a federal arsenal to start a slave uprising. Executed, he became a martyr in the North — confirming Southern fears of Northern aggression."},
+  {p:"P5",q:"What were the Lincoln-Douglas Debates (1858)?",a:"Illinois Senate debates. Douglas's Freeport Doctrine (territories could block slavery by not protecting it) cost him Southern support. Made Lincoln a national figure."},
+  {p:"P5",q:"What was the Gettysburg Address (1863)?",a:"Lincoln redefined the war as a fight for 'a new birth of freedom' and government 'of the people, by the people, for the people' — linking Union and equality."},
+  {p:"P5",q:"What were the Black Codes (1865–66)?",a:"Southern laws restricting freedpeople's rights — limiting property, requiring labor contracts, and punishing 'vagrancy.' Provoked Radical Republicans to take over Reconstruction."},
+  {p:"P5",q:"What was sharecropping?",a:"Freedpeople and poor whites farmed land owned by others for a share of the crop. Crop-lien debt trapped many in cycles of poverty — a new form of economic dependence."},
+  {p:"P5",q:"Presidential vs. Radical Reconstruction: what's the difference?",a:"Presidential (Lincoln/Johnson): lenient — 10% Plan, quick readmission. Radical (Congress): military districts, 14th/15th Amendments, protecting Black rights. Johnson was impeached in 1868."},
+  {p:"P5",q:"What was the Homestead Act (1862)?",a:"Gave 160 acres of western land free to settlers who farmed it for 5 years. Passed once Southern Democrats left Congress; accelerated western settlement."},
+  {p:"P5",q:"What were the Union's advantages in the Civil War?",a:"Larger population, industrial base, railroads, navy (Anaconda Plan blockade), and a functioning government. The South had defensive positions and strong military leadership."},
+  {p:"P6",q:"What was the Dawes Act (1887)?",a:"Broke up tribal lands into individual allotments to force assimilation. Natives lost ~2/3 of their land; 'surplus' land was sold to white settlers."},
+  {p:"P6",q:"What was the Battle of Little Bighorn (1876)?",a:"Lakota and Cheyenne under Sitting Bull and Crazy Horse defeated Custer's 7th Cavalry. A Native victory that prompted a massive US military response."},
+  {p:"P6",q:"What was Wounded Knee (1890)?",a:"US troops massacred ~250 Lakota during the Ghost Dance movement. Marked the symbolic end of armed Native resistance on the Plains."},
+  {p:"P6",q:"What were the 'New Immigrants' of the late 1800s?",a:"Immigrants from Southern and Eastern Europe (Italians, Poles, Jews) — often Catholic or Jewish, poor, and urban. Faced nativism and settled in ethnic enclaves in big cities."},
+  {p:"P6",q:"What was the Chinese Exclusion Act (1882)?",a:"First federal law banning immigration by a specific ethnic group. Reflected nativism and labor competition fears on the West Coast."},
+  {p:"P6",q:"What were political machines?",a:"Urban party organizations (e.g., Tammany Hall, Boss Tweed) that traded jobs and services to immigrants for votes — providing welfare but thriving on graft."},
+  {p:"P6",q:"What was the settlement house movement?",a:"Middle-class reformers (Jane Addams, Hull House 1889) lived in poor immigrant neighborhoods, offering education, childcare, and services. A root of Progressive reform."},
+  {p:"P6",q:"What was the Gospel of Wealth (1889)?",a:"Carnegie's argument that the rich have a duty to use their fortunes for public good (libraries, universities). A softer cousin of Social Darwinism."},
+  {p:"P6",q:"Knights of Labor vs. AFL?",a:"Knights (1869): open to all workers, broad reform goals; collapsed after the Haymarket Riot (1886). AFL (1886, Gompers): skilled workers only, focused on wages and hours — and survived."},
+  {p:"P6",q:"What was the Pullman Strike (1894)?",a:"Railroad workers struck over wage cuts. Federal troops and a court injunction crushed it (In re Debs) — showing government sided with business."},
+  {p:"P6",q:"What was the Interstate Commerce Act (1887)?",a:"First federal law regulating private industry (railroads); created the ICC. Weak in practice, but set a precedent for federal regulation."},
+  {p:"P6",q:"What was the Grange movement?",a:"Farmers' organization (1867) that started as social but pushed state 'Granger laws' regulating railroad and grain-elevator rates. Upheld in Munn v. Illinois (1877)."},
+  {p:"P6",q:"What was the 'Cross of Gold' speech (1896)?",a:"William Jennings Bryan demanded free silver to help indebted farmers. Won the Democratic/Populist nomination but lost to McKinley — the end of Populism as a major force."},
+  {p:"P6",q:"What was the Pendleton Civil Service Act (1883)?",a:"After Garfield's assassination by a disappointed office-seeker, it required merit exams for some federal jobs — weakening the spoils system."},
+  {p:"P6",q:"What was the New South?",a:"Henry Grady's vision of an industrialized South (textiles, tobacco, steel in Birmingham). Reality: the South stayed largely agricultural, poor, and segregated under Jim Crow."},
+  {p:"P7",q:"What was the Open Door Policy (1899)?",a:"John Hay's notes asking powers to respect equal trading rights in China. Reflected US economic imperialism — wanting markets without colonies."},
+  {p:"P7",q:"What was the Roosevelt Corollary (1904)?",a:"Added to the Monroe Doctrine: the US would act as 'international police power' in Latin America to prevent European intervention. Justified repeated US interventions."},
+  {p:"P7",q:"What was the Philippine-American War (1899–1902)?",a:"Filipinos led by Aguinaldo fought US annexation after the Spanish-American War. Brutal counterinsurgency killed ~200,000 Filipinos; sparked the Anti-Imperialist League."},
+  {p:"P7",q:"What were the Progressive Amendments (16–19)?",a:"16th: federal income tax. 17th: direct election of senators. 18th: Prohibition. 19th: women's suffrage (1920)."},
+  {p:"P7",q:"What were TR's Square Deal and Wilson's New Freedom?",a:"Square Deal: regulate trusts, protect consumers (Meat Inspection, Pure Food & Drug Acts), conserve resources. New Freedom: break up trusts — Clayton Antitrust Act, FTC, Federal Reserve (1913)."},
+  {p:"P7",q:"What was the Great Migration?",a:"Movement of ~6 million Black Southerners to Northern and Western cities (1910s–1970) for industrial jobs and escape from Jim Crow. Transformed urban culture and politics."},
+  {p:"P7",q:"What was the First Red Scare (1919–20)?",a:"Fear of communism after the Russian Revolution and labor strikes led to the Palmer Raids — mass arrests and deportations of suspected radicals."},
+  {p:"P7",q:"What was the Scopes Trial (1925)?",a:"Tennessee teacher tried for teaching evolution. Darrow vs. Bryan — symbolized the clash between modernism and religious fundamentalism."},
+  {p:"P7",q:"What was the Immigration Act of 1924?",a:"Set national-origin quotas based on the 1890 census to sharply limit Southern/Eastern European immigration and banned Asian immigration. A peak of 1920s nativism."},
+  {p:"P7",q:"What were the Neutrality Acts (1935–37)?",a:"Laws banning arms sales and loans to nations at war, reflecting isolationism after WWI. Gradually loosened (Cash-and-Carry 1939, Lend-Lease 1941)."},
+  {p:"P7",q:"What were the 3 R's of the New Deal?",a:"Relief (immediate help — CCC, FERA, WPA), Recovery (fix the economy — NIRA, AAA), Reform (prevent another depression — FDIC, SEC, Social Security)."},
+  {p:"P7",q:"What was the Dust Bowl?",a:"Severe drought plus poor farming practices turned the Great Plains to dust in the 1930s. Hundreds of thousands of 'Okies' migrated west to California."},
+  {p:"P7",q:"Why did the US drop the atomic bomb?",a:"Official reason: avoid a costly invasion of Japan. Other factors: end the war before the USSR entered the Pacific, and demonstrate power to the Soviets. Hiroshima & Nagasaki, Aug. 1945."},
+  {p:"P8&9",q:"What was the Marshall Plan (1948)?",a:"$13 billion in US aid to rebuild Western Europe, preventing economic chaos that might spread communism. Economic containment."},
+  {p:"P8&9",q:"What was NSC-68 (1950)?",a:"Secret policy paper calling for a massive military buildup to contain communism globally. Defense spending tripled after the Korean War began."},
+  {p:"P8&9",q:"What was the Berlin Airlift (1948–49)?",a:"The USSR blockaded West Berlin; the US and Britain flew in supplies for nearly a year. Led to the creation of NATO (1949)."},
+  {p:"P8&9",q:"What was the Cuban Missile Crisis (1962)?",a:"13-day standoff after Soviet missiles were found in Cuba. Kennedy's naval 'quarantine' and secret deal (removing US missiles from Turkey) ended it. Led to a hotline and the Limited Test Ban Treaty."},
+  {p:"P8&9",q:"What was the Gulf of Tonkin Resolution (1964)?",a:"After a reported attack on US ships, Congress gave LBJ broad power to escalate in Vietnam without declaring war. Repealed in 1971; prompted the War Powers Act (1973)."},
+  {p:"P8&9",q:"What was the Montgomery Bus Boycott (1955–56)?",a:"After Rosa Parks' arrest, Black residents boycotted buses for 381 days, led by MLK. Ended with the Supreme Court ruling bus segregation unconstitutional."},
+  {p:"P8&9",q:"What was the Voting Rights Act (1965)?",a:"Banned literacy tests and put federal examiners in Southern counties with low Black registration. Black voter registration in the South surged."},
+  {p:"P8&9",q:"What was the Feminine Mystique (1963)?",a:"Betty Friedan's book described the dissatisfaction of suburban housewives — sparking second-wave feminism and the founding of NOW (1966)."},
+  {p:"P8&9",q:"What was the counterculture of the 1960s?",a:"Youth rejection of mainstream values — anti-war protest, sexual revolution, drug culture, rock music (Woodstock 1969). Fueled a conservative backlash."},
+  {p:"P8&9",q:"What was the Sunbelt shift?",a:"Post-WWII population and political power moved to the South and West, driven by defense industries, air conditioning, and retirees. Helped fuel modern conservatism."},
+  {p:"P8&9",q:"What was the Iran Hostage Crisis (1979–81)?",a:"Iranian revolutionaries held 52 Americans for 444 days. Combined with stagflation, it doomed Carter's presidency and helped elect Reagan."},
+  {p:"P8&9",q:"What caused the end of the Cold War?",a:"Soviet economic stagnation, Gorbachev's reforms (glasnost, perestroika), Reagan's arms buildup and later diplomacy (INF Treaty 1987). Berlin Wall fell 1989; USSR dissolved 1991."},
+  {p:"P8&9",q:"What was the Great Society's War on Poverty?",a:"LBJ programs: Medicare & Medicaid (1965), Head Start, Job Corps, Food Stamps. Reduced poverty sharply but was squeezed by Vietnam War costs."},
+  {p:"P8&9",q:"What was the New Right / Moral Majority?",a:"Conservative coalition of evangelical Christians (Jerry Falwell), anti-tax activists, and anti-communists in the 1970s–80s. Opposed abortion, ERA, and the 'permissive' 60s; key to Reagan's win."},
+  {p:"P8&9",q:"What was the effect of the Immigration Act of 1965?",a:"Ended national-origin quotas from 1924. Opened the door to large-scale immigration from Asia and Latin America, transforming US demographics."},
 ];
 
 // ═══════════════════════════════════════════════════════
-// DATA — QUIZ (25 questions)
+// DATA — QUIZ (57 questions)
 // ═══════════════════════════════════════════════════════
 const QUIZ_DATA = [
   {p:'P1&2',q:'Which event best explains why African slavery replaced indentured servitude in the Chesapeake?',o:['Navigation Acts made imports too expensive','The Great Awakening changed colonists\' moral views on slavery','Bacon\'s Rebellion revealed the danger of a large landless class of freed whites','The Zenger Trial established new labor protections'],a:2,e:'Bacon\'s Rebellion (1676) showed planters the threat posed by freed indentured servants. African slavery — permanent and hereditary — was a more controllable alternative.'},
@@ -885,6 +1225,39 @@ const QUIZ_DATA = [
   {p:'P8&9',q:'Nixon\'s policy of détente was significant primarily because it:',o:['Led directly to the collapse of the Soviet Union within a decade','Allowed the US to dramatically reduce its military spending and nuclear arsenal','Reduced Cold War tensions through diplomacy with China and the USSR without military confrontation','Ended the Vietnam War by negotiating directly with North Vietnamese leaders'],a:2,e:'Détente showed that superpower tensions could be managed through diplomacy — visiting China (1972) and signing SALT I used the China-USSR rivalry to US strategic advantage.'},
   {p:'P4',q:'Andrew Jackson\'s Indian Removal Act (1830) was significant because it:',o:['Forcibly relocated tens of thousands of Native Americans, resulting in massive death on the Trail of Tears','Provided Native Americans with full citizenship and equal rights','Established permanent reservations with guaranteed federal protections','Was ruled unconstitutional by the Supreme Court and never enforced'],a:0,e:'Jackson defied the Supreme Court\'s Worcester v. Georgia ruling and forced the removal of the Cherokee and other nations. Approximately 4,000 Cherokee died on the Trail of Tears (1838–39).'},
   {p:'P5',q:'The Freedman\'s Bureau (1865) is best described as:',o:['A program with short-term achievements in education that was chronically underfunded and ultimately dismantled','A highly successful program that achieved lasting equality for formerly enslaved people','A complete and total failure that provided no meaningful assistance to freedpeople','A program that successfully distributed the promised "40 acres and a mule" to freed families'],a:0,e:'The Bureau founded 4,000+ schools and provided relief, but never delivered the promised land redistribution, was chronically underfunded, and was dismantled at the end of Reconstruction.'},
+  // ── v4 additions ──
+  {p:"P1&2",q:"The Columbian Exchange most significantly affected Native American populations by:",o:["Introducing horses that ended Native nomadic life","Spreading diseases like smallpox that caused catastrophic population decline","Creating a balanced trade relationship with Europeans","Introducing maize and potatoes to Native diets"],a:1,e:"Native peoples lacked immunity to Old World diseases. Epidemics killed up to 90% of some populations — the single largest demographic effect of contact."},
+  {p:"P1&2",q:"Compared to Spanish colonizers, the French in North America were more likely to:",o:["Establish large plantation economies using enslaved labor","Force Native peoples into the encomienda system","Form trade alliances and intermarry with Native peoples","Build large, densely populated agricultural towns"],a:2,e:"With few settlers and a fur-trade economy, the French depended on Native partners and often intermarried — very different from Spanish conquest or English land seizure."},
+  {p:"P1&2",q:"The Pueblo Revolt (1680) demonstrated that:",o:["Native resistance could force Europeans to change colonial policies","Spain had abandoned interest in North American colonies","English colonists supported Native independence movements","Native peoples readily adopted Catholicism"],a:0,e:"After returning, the Spanish allowed more accommodation of Pueblo religion and culture — Native resistance reshaped colonial practice."},
+  {p:"P1&2",q:"The Navigation Acts were primarily designed to:",o:["Promote free trade among the colonies and other nations","Protect colonial manufacturing from British competition","Encourage colonial exploration of the western frontier","Ensure colonial trade benefited England under mercantilism"],a:3,e:"Mercantilism held that colonies existed to enrich the mother country. The Acts forced trade through English ports and ships."},
+  {p:"P1&2",q:"The First Great Awakening contributed to the American Revolution mainly by:",o:["Creating a unified Anglican church across the colonies","Encouraging questioning of established authority and shared colonial identity","Establishing official state religions in every colony","Strengthening loyalty to the British monarchy"],a:1,e:"Revivalists challenged established ministers; ordinary people learned to question authority, and itinerant preachers built intercolonial connections."},
+  {p:"P3",q:"British policy changed after 1763 primarily because:",o:["Britain needed revenue to pay debts from the French and Indian War","Colonists demanded more British involvement in their affairs","The colonies had begun trading heavily with Spain","Parliament wanted to expand colonial self-government"],a:0,e:"War debt pushed Britain to end salutary neglect and tax the colonies (Sugar Act, Stamp Act) — triggering resistance."},
+  {p:"P3",q:"The Northwest Ordinance of 1787 is significant because it:",o:["Allowed slavery to expand into the Great Lakes region","Gave Native Americans full ownership of the Ohio Valley","Created an orderly process for admitting new states and banned slavery in the territory","Was the first law passed under the new Constitution"],a:2,e:"The Articles' biggest success: territories could become equal states, and slavery was prohibited north of the Ohio River."},
+  {p:"P3",q:"Anti-Federalists' most lasting contribution to the Constitution was:",o:["The creation of the Electoral College","The Three-Fifths Compromise","The system of checks and balances","The addition of the Bill of Rights"],a:3,e:"Anti-Federalists feared a strong central government would trample liberties. Their demands led to the first ten amendments (1791)."},
+  {p:"P3",q:"Washington's response to the Whiskey Rebellion (1794) showed that:",o:["The new federal government could enforce its laws, unlike under the Articles","The federal government sided with western farmers","Hamilton's financial plan had been abandoned","States could nullify federal taxes"],a:0,e:"Unlike the Articles government during Shays' Rebellion, Washington's government raised a militia and enforced federal law."},
+  {p:"P3",q:"The Alien and Sedition Acts (1798) prompted the Virginia and Kentucky Resolutions, which argued that:",o:["The Supreme Court alone could decide constitutionality","States could judge federal laws unconstitutional","The President had unlimited wartime powers","Immigrants should be barred from voting"],a:1,e:"Jefferson and Madison's resolutions advanced the 'compact theory' — a precursor to nullification and later secession arguments."},
+  {p:"P4",q:"The Hartford Convention (1814–15) contributed to:",o:["The rise of the Whig Party","The end of the War of 1812","The collapse of the Federalist Party","The election of Andrew Jackson"],a:2,e:"New England Federalists' talk of secession during the war looked unpatriotic after the US victory at New Orleans; the party collapsed."},
+  {p:"P4",q:"The Second Great Awakening most directly encouraged:",o:["Reform movements such as abolition and temperance","A decline in religious participation","The growth of Catholic immigration","Support for the expansion of slavery"],a:0,e:"Its emphasis on perfectionism and individual moral responsibility inspired many reformers to try to perfect society."},
+  {p:"P4",q:"Jackson's presidency is best described as expanding democracy for:",o:["All Americans regardless of race or gender","Native Americans in the Southeast","Free Black men in Northern states","White men, as property requirements for voting were dropped"],a:3,e:"'Jacksonian Democracy' expanded suffrage for white men while Native removal and slavery continued — a classic APUSH contradiction."},
+  {p:"P4",q:"The Seneca Falls Convention's Declaration of Sentiments was modeled on:",o:["The Federalist Papers","The Declaration of Independence","The Mayflower Compact","The Monroe Doctrine"],a:1,e:"It opened: 'We hold these truths to be self-evident: that all men and women are created equal.'"},
+  {p:"P5",q:"The Fugitive Slave Act of 1850 most directly:",o:["Radicalized many Northerners against slavery","Ended the domestic slave trade","Calmed sectional tensions for a decade","Was declared unconstitutional by the Supreme Court"],a:0,e:"It forced Northerners to help capture escapees and denied accused people jury trials, turning many moderates against slavery (and inspiring Uncle Tom's Cabin)."},
+  {p:"P5",q:"The Republican Party in the 1850s was primarily united by:",o:["Support for immediate abolition everywhere","Opposition to the expansion of slavery into the territories","Support for popular sovereignty","Opposition to high tariffs"],a:1,e:"Republicans were a free-soil party: they opposed slavery's spread, not (at first) slavery where it already existed."},
+  {p:"P5",q:"The 14th Amendment (1868) was significant because it:",o:["Abolished slavery throughout the United States","Gave women the right to vote","Granted citizenship and equal protection to all persons born in the US","Prohibited poll taxes in federal elections"],a:2,e:"The 14th Amendment's citizenship and equal protection clauses later became the basis for Brown v. Board and much civil rights law."},
+  {p:"P5",q:"Sharecropping emerged after the Civil War mainly because:",o:["Congress distributed land to freedpeople","Northern factories recruited Southern workers","Planters preferred wage labor","Landowners lacked cash and freedpeople lacked land"],a:3,e:"Without '40 acres and a mule,' freedpeople worked land for a share of the crop — often trapped in debt by the crop-lien system."},
+  {p:"P6",q:"The Dawes Act (1887) aimed to:",o:["Assimilate Native Americans by dividing tribal land into individual farms","Protect Native lands from white settlement","Grant Native Americans immediate citizenship","Create self-governing tribal reservations"],a:0,e:"Allotment sought to make Natives into individual farmers; the result was the loss of about two-thirds of Native land."},
+  {p:"P6",q:"The AFL differed from the Knights of Labor in that the AFL:",o:["Accepted all workers including unskilled laborers and women","Sought to replace capitalism with cooperatives","Organized skilled workers and focused on wages and hours","Was dominated by farmers"],a:2,e:"Gompers' 'bread-and-butter unionism' focused on practical goals for skilled craftsmen, helping the AFL survive."},
+  {p:"P6",q:"Political machines like Tammany Hall gained support mainly by:",o:["Advocating civil service reform","Providing jobs and services to immigrants in exchange for votes","Promoting Prohibition","Supporting women's suffrage"],a:1,e:"Machines offered a crude welfare system for poor immigrants — paid for with votes and fueled by graft."},
+  {p:"P6",q:"The Chinese Exclusion Act (1882) was significant as:",o:["The first major US law banning immigration based on nationality","A law that encouraged Asian immigration for railroad labor","The basis for the Gentlemen's Agreement with China","A Supreme Court ruling on citizenship"],a:0,e:"It reflected nativism and labor fears on the West Coast and wasn't repealed until 1943."},
+  {p:"P6",q:"The Pullman Strike (1894) demonstrated that:",o:["Unions had won federal protection for strikes","Railroad owners were willing to negotiate with labor","Public opinion strongly favored striking workers","The federal government would use troops and injunctions against strikers"],a:3,e:"Cleveland sent troops and courts issued injunctions — showing government alignment with business during the Gilded Age."},
+  {p:"P7",q:"Muckrakers contributed to the Progressive movement by:",o:["Running for public office on reform platforms","Exposing corruption and social problems to the public","Leading labor strikes in major cities","Opposing government regulation of business"],a:1,e:"Writers like Ida Tarbell, Upton Sinclair, and Jacob Riis built public pressure for reform through investigative journalism."},
+  {p:"P7",q:"The Roosevelt Corollary to the Monroe Doctrine claimed the US could:",o:["Annex any territory in Latin America","Ban all European trade with Latin America","Intervene in Latin American nations to prevent European intervention","Form permanent alliances with European powers"],a:2,e:"TR declared the US an 'international police power' in the hemisphere, justifying interventions in the Dominican Republic, Nicaragua, and more."},
+  {p:"P7",q:"The Immigration Act of 1924 reflected:",o:["Nativism and a desire to restrict Southern and Eastern European immigration","An effort to recruit more industrial workers from abroad","A shift toward welcoming refugees after WWI","Support for Asian immigration to the West Coast"],a:0,e:"National-origin quotas favored Northern Europeans and banned most Asian immigration — a high point of 1920s nativism."},
+  {p:"P7",q:"Lend-Lease (1941) was significant because it:",o:["Ended US involvement in WWII","Kept the US strictly neutral","Was the first US declaration of war on Germany","Effectively ended American neutrality before Pearl Harbor"],a:3,e:"Lending war supplies to Britain (and later the USSR) made the US the 'arsenal of democracy' months before formally entering the war."},
+  {p:"P7",q:"During WWII, the internment of Japanese Americans was upheld by:",o:["Plessy v. Ferguson","Korematsu v. United States","Schenck v. United States","Brown v. Board of Education"],a:1,e:"Korematsu (1944) upheld Executive Order 9066 on military necessity grounds — widely condemned today."},
+  {p:"P8&9",q:"The Cuban Missile Crisis (1962) resulted in:",o:["A US invasion of Cuba","The collapse of the Soviet Union","A Soviet withdrawal of missiles from Cuba and a US-USSR hotline","The end of the arms race"],a:2,e:"Kennedy's quarantine and a secret deal on US missiles in Turkey ended the crisis; both sides then took steps to reduce risk."},
+  {p:"P8&9",q:"The Voting Rights Act of 1965 most directly:",o:["Banned literacy tests and authorized federal oversight of voter registration","Gave 18-year-olds the right to vote","Desegregated public schools","Ended poll taxes in state elections"],a:0,e:"Federal examiners and the ban on literacy tests caused Black voter registration in the South to rise dramatically."},
+  {p:"P8&9",q:"Which development most contributed to the rise of the New Right in the 1970s–80s?",o:["Expansion of the Great Society","Growing popularity of détente","Increased labor union membership","Evangelical Christian political mobilization and backlash to 1960s liberalism"],a:3,e:"Groups like the Moral Majority mobilized religious conservatives, joining anti-tax and anti-communist voters behind Reagan."},
+  {p:"P8&9",q:"The Immigration and Nationality Act of 1965 resulted in:",o:["Strict quotas limiting immigration to Northern Europeans","Increased immigration from Asia and Latin America","An end to all legal immigration","Mass deportation of undocumented immigrants"],a:1,e:"Abolishing the 1924 national-origin quotas opened the door to large-scale immigration from Asia and Latin America."},
 ];
 
 // ═══════════════════════════════════════════════════════
@@ -920,6 +1293,18 @@ const TL_SETS = {
     {id:'m3',t:'Brown v. Board of Education',y:1954},{id:'m4',t:'Cuban Missile Crisis',y:1962},
     {id:'m5',t:'Civil Rights Act passed',y:1964},{id:'m6',t:'Nixon visits China — détente',y:1972},
     {id:'m7',t:'Nixon resigns (Watergate)',y:1974},{id:'m8',t:'Berlin Wall falls',y:1989},
+  ]},
+  'P1&2': { label: 'Colonial America', events: [
+    {id:'k1',t:'Columbus reaches the Caribbean',y:1492},{id:'k2',t:'Jamestown founded',y:1607},
+    {id:'k3',t:'House of Burgesses meets',y:1619},{id:'k4',t:'Mayflower Compact signed',y:1620},
+    {id:'k5',t:'Bacon\'s Rebellion',y:1676},{id:'k6',t:'Pueblo Revolt',y:1680},
+    {id:'k7',t:'Salem Witch Trials',y:1692},{id:'k8',t:'Stono Rebellion',y:1739},
+  ]},
+  'P6': { label: 'The Gilded Age', events: [
+    {id:'g1',t:'Transcontinental Railroad completed',y:1869},{id:'g2',t:'Battle of Little Bighorn',y:1876},
+    {id:'g3',t:'Great Railroad Strike',y:1877},{id:'g4',t:'Chinese Exclusion Act',y:1882},
+    {id:'g5',t:'Haymarket Riot',y:1886},{id:'g6',t:'Sherman Antitrust Act',y:1890},
+    {id:'g7',t:'Pullman Strike',y:1894},{id:'g8',t:'Plessy v. Ferguson',y:1896},
   ]},
 };
 
@@ -1004,6 +1389,18 @@ const DBQ_PROMPTS = [
   {p:'P6', prompt:'Evaluate the extent to which industrialization in the period 1865–1900 benefited the United States.',
    kw:['industry','workers','railroad','monopoly','inequality','growth','capitalism','labor','immigration','gilded age'],
    tips:['Benefits: economic growth, technological innovation, rising living standards for the middle class.','Costs: worker exploitation, monopoly power, massive inequality, displacement of farmers and Native Americans.','Strong thesis: take a clear position on WHOSE interests industrialization served and who was harmed.']},
+  {p:'P1&2', prompt:'Evaluate the extent to which economic factors shaped the development of the British North American colonies in the period 1607–1754.',
+   kw:['tobacco','mercantilism','navigation acts','slavery','indentured','trade','religion','puritan','chesapeake','new england'],
+   tips:['Compare regions: Chesapeake (tobacco, profit) vs. New England (religion, family farms) vs. Middle Colonies (grain, diversity).','Complicate with religion (Puritans, Quakers) as a competing motive.','Use labor systems as evidence: headright → indentured servitude → slavery after Bacon\'s Rebellion.']},
+  {p:'P4', prompt:'Evaluate the extent to which the Market Revolution changed American society in the period 1800–1848.',
+   kw:['market revolution','canal','railroad','factory','lowell','cotton','women','sectional','immigration','transportation'],
+   tips:['Changes: transportation revolution (Erie Canal), factory system (Lowell), regional specialization.','Continuity: the South remained agricultural and dependent on slavery — even deepened it via cotton.','Connect to reform: industrial change sparked temperance, labor, and women\'s movements.']},
+  {p:'P7', prompt:'Evaluate the extent to which the United States\' role in world affairs changed in the period 1898–1945.',
+   kw:['imperialism','isolationism','wwi','wwii','league of nations','neutrality','spanish-american','philippines','lend-lease','pearl harbor'],
+   tips:['Track the swings: imperialism (1898) → WWI → isolationism (1920s–30s) → global leadership (1941–45).','Continuity: consistent economic interests abroad (Open Door, dollar diplomacy) even during "isolation."','Turning point: Pearl Harbor ended isolationism for good; contrast Senate rejection of the League with US leadership of the UN.']},
+  {p:'P8&9', prompt:'Evaluate the extent to which the conservative movement transformed American politics in the period 1968–2000.',
+   kw:['reagan','conservative','moral majority','tax','deregulation','new right','nixon','sunbelt','evangelical','cold war'],
+   tips:['Roots: backlash to 60s counterculture, Nixon\'s "silent majority," Sunbelt growth, evangelical mobilization.','Changes: tax cuts, deregulation, military buildup, anti-communist foreign policy.','Limits: Social Security and Medicare survived; Clinton\'s "New Democrats" adapted rather than reversed liberalism.']},
 ];
 
 // ═══════════════════════════════════════════════════════
@@ -1032,6 +1429,25 @@ const FIGURES = [
   {p:'P8&9',e:'🗣️',n:'Malcolm X',r:'Civil Rights Leader',s:'Advocated for progress "by any means necessary." "The ballot or the bullet." Promoted Black pride, community control, and self-defense. Broke with Nation of Islam. Assassinated 1965.',t:['Civil Rights','Reform']},
   {p:'P8&9',e:'🌟',n:'Ronald Reagan',r:'40th President',s:'Reaganomics: tax cuts, deregulation, reduced social spending. Moral Majority coalition. "Evil Empire" rhetoric vs. USSR. Iran-Contra scandal. SDI initiative. Berlin Wall fell 1989.',t:['Government','Cold War']},
   {p:'P8&9',e:'⚖️',n:'Thurgood Marshall',r:'NAACP Lawyer / Supreme Court Justice',s:'Led NAACP legal team arguing Brown v. Board of Education (1954), overturning Plessy. First African American Supreme Court Justice (appointed 1967). A giant of American legal history.',t:['Civil Rights','SCOTUS']},
+  {p:'P1&2',e:'⛪',n:'John Winthrop',r:'Puritan Governor of Massachusetts Bay',s:'"City upon a Hill" sermon (1630) — Puritan colony as a moral model for the world. Led a religious, community-centered society.',t:['Religion','Colonization']},
+  {p:'P1&2',e:'🕊️',n:'William Penn',r:'Quaker Founder of Pennsylvania',s:'Founded Pennsylvania (1681) as a "Holy Experiment" with religious toleration and fair dealings with the Lenape.',t:['Religion','Toleration']},
+  {p:'P1&2',e:'🔥',n:'Jonathan Edwards',r:'Great Awakening Preacher',s:'"Sinners in the Hands of an Angry God" (1741). Emotional revivalism challenged established churches and encouraged individualism.',t:['Religion','Great Awakening']},
+  {p:'P3',e:'⚔️',n:'George Washington',r:'General / 1st President',s:'Led the Continental Army; set precedents (two terms, cabinet). Farewell Address warned against factions and permanent alliances.',t:['Revolution','Precedent']},
+  {p:'P3',e:'📘',n:'James Madison',r:'"Father of the Constitution" / 4th President',s:'Drafted the Virginia Plan and Bill of Rights; co-wrote the Federalist Papers. Later led the US in the War of 1812.',t:['Constitution','Federalism']},
+  {p:'P4',e:'🏛️',n:'Henry Clay',r:'Senator / "Great Compromiser"',s:'American System (bank, tariff, internal improvements). Brokered the Missouri Compromise, 1833 Tariff, and Compromise of 1850.',t:['Compromise','Economy']},
+  {p:'P4',e:'📜',n:'John C. Calhoun',r:'Senator / Vice President',s:'Champion of states\' rights and nullification (1828 Exposition). Defended slavery as a "positive good."',t:['Sectionalism','States\' Rights']},
+  {p:'P4',e:'👩',n:'Elizabeth Cady Stanton',r:'Women\'s Rights Leader',s:'Organized the Seneca Falls Convention (1848) and wrote the Declaration of Sentiments demanding women\'s suffrage.',t:['Reform','Women']},
+  {p:'P5',e:'🌎',n:'James K. Polk',r:'11th President',s:'Expansionist who fulfilled Manifest Destiny: Oregon compromise and the Mexican-American War gained the Southwest and California.',t:['Expansion','Manifest Destiny']},
+  {p:'P5',e:'🗳️',n:'Stephen Douglas',r:'Illinois Senator',s:'Championed popular sovereignty and the Kansas-Nebraska Act (1854). Freeport Doctrine split the Democrats in 1860.',t:['Sectionalism','Compromise']},
+  {p:'P5',e:'🧭',n:'Harriet Tubman',r:'Abolitionist / Underground Railroad Conductor',s:'Escaped slavery and led ~70 people to freedom; served as a Union scout and spy during the Civil War.',t:['Abolition','Civil War']},
+  {p:'P6',e:'🏠',n:'Jane Addams',r:'Social Reformer',s:'Founded Hull House (1889) in Chicago — the settlement house movement — serving immigrants. Later Nobel Peace Prize winner.',t:['Reform','Immigration']},
+  {p:'P6',e:'🌽',n:'William Jennings Bryan',r:'Populist / Democratic Candidate',s:'"Cross of Gold" speech (1896) for free silver. Three-time presidential nominee; later prosecutor in the Scopes Trial.',t:['Populism','Politics']},
+  {p:'P6',e:'🔨',n:'Samuel Gompers',r:'AFL Founder',s:'Built the American Federation of Labor (1886) around skilled workers and "bread-and-butter" goals: wages, hours, conditions.',t:['Labor','Unions']},
+  {p:'P7',e:'⚡',n:'Ida B. Wells',r:'Journalist / Anti-Lynching Activist',s:'Documented lynching in the South through investigative journalism; co-founded the NAACP (1909).',t:['Civil Rights','Journalism']},
+  {p:'P7',e:'🌱',n:'Marcus Garvey',r:'Black Nationalist Leader',s:'Founded the UNIA; promoted Black pride, economic independence, and the "Back to Africa" movement in the 1920s.',t:['Black Nationalism','1920s']},
+  {p:'P8&9',e:'🏗️',n:'Lyndon B. Johnson',r:'36th President',s:'Great Society (Medicare, Medicaid, War on Poverty) and Civil Rights/Voting Rights Acts — but escalated Vietnam, destroying his presidency.',t:['Great Society','Vietnam']},
+  {p:'P8&9',e:'🎙️',n:'Betty Friedan',r:'Feminist Author / NOW Co-Founder',s:'The Feminine Mystique (1963) launched second-wave feminism; co-founded the National Organization for Women (1966).',t:['Feminism','1960s']},
+  {p:'P8&9',e:'🌾',n:'César Chávez',r:'Labor / Civil Rights Leader',s:'Co-founded the United Farm Workers; led the nonviolent Delano grape boycott (1965–70) for Mexican American farmworkers.',t:['Labor','Civil Rights']},
 ];
 
 // ═══════════════════════════════════════════════════════
@@ -1048,6 +1464,12 @@ const SCOTUS = [
   {p:'P8&9',c:'Brown v. Board of Education',y:1954,r:'"Separate educational facilities are inherently unequal" — overturned Plessy v. Ferguson after 58 years.',s:'Ended legally mandated school segregation; launched the Civil Rights Movement; "all deliberate speed" was widely exploited as a loophole.',e:'Know: Thurgood Marshall/NAACP strategy, overturning Plessy, massive resistance by Southern states'},
   {p:'P8&9',c:'Roe v. Wade',y:1973,r:'Laws criminalizing abortion are unconstitutional under the right to privacy derived from the 14th Amendment.',s:'Established abortion as a constitutional right for nearly 50 years; became the defining flashpoint of the culture wars.',e:'Know: right to privacy, 14th Amendment, connection to Moral Majority and conservative backlash'},
   {p:'P8&9',c:'United States v. Nixon',y:1974,r:'Executive privilege is not absolute; the president must comply with valid judicial subpoenas.',s:'Nixon was forced to release the White House Tapes — evidence that directly led to his resignation.',e:'Know: Watergate, executive privilege, limits of presidential power, unanimous 8-0 ruling'},
+  {p:'P4',c:'Gibbons v. Ogden',y:1824,r:'Only Congress can regulate interstate commerce, including navigation; struck down a New York steamboat monopoly.',s:'Expanded federal commerce power and encouraged the Market Revolution by opening transportation to competition.',e:'Know: Commerce Clause, Marshall Court nationalism'},
+  {p:'P4',c:'Cherokee Nation v. Georgia',y:1831,r:'The Cherokee were a "domestic dependent nation," not a foreign state, so they could not sue in federal court.',s:'Set up the Worcester case the next year; defined the unique legal status of Native nations.',e:'Know: pair with Worcester v. Georgia & Indian Removal'},
+  {p:'P6',c:'Munn v. Illinois',y:1877,r:'States may regulate private businesses that serve the public interest, such as grain elevators and railroads.',s:'A victory for the Grange movement; later limited by Wabash v. Illinois (1886), which led to the Interstate Commerce Act.',e:'Know: Granger laws, state regulation of railroads'},
+  {p:'P8&9',c:'Gideon v. Wainwright',y:1963,r:'States must provide an attorney to defendants in criminal cases who cannot afford one.',s:'Part of the Warren Court\'s expansion of the rights of the accused under the 6th & 14th Amendments.',e:'Know: Warren Court, due process revolution'},
+  {p:'P8&9',c:'Miranda v. Arizona',y:1966,r:'Police must inform suspects of their rights to remain silent and to an attorney before questioning.',s:'Created "Miranda rights"; conservatives criticized the Warren Court as soft on crime.',e:'Know: Warren Court, 5th Amendment, backlash'},
+  {p:'P8&9',c:'Engel v. Vitale',y:1962,r:'Government-directed prayer in public schools violates the Establishment Clause of the 1st Amendment.',s:'Angered religious conservatives and helped mobilize the New Right in the 1970s.',e:'Know: separation of church & state, rise of the religious right'},
 ];
 
 // ═══════════════════════════════════════════════════════
@@ -1083,6 +1505,16 @@ const COMPARE_DATA = {
     a:{n:'Korean War (1950–1953)',p:'P8&9',Cause:'North Korea invaded South Korea; UN Security Council authorized response',Strategy:'Conventional warfare; UN coalition under US command (General MacArthur)',Outcome:'Military stalemate; Korean Peninsula divided at 38th parallel; ~36,000 US dead',Legacy:'"Forgotten War"; established precedent for fighting communism without a declaration of war'},
     b:{n:'Vietnam War (1964–1975)',p:'P8&9',Cause:'Gulf of Tonkin Resolution; domino theory; Cold War containment doctrine',Strategy:'Guerrilla warfare; escalating draft; graduated pressure; no clear end goal',Outcome:'US withdrew 1973; Saigon fell 1975; ~58,000 US dead; first US military defeat',Legacy:'Vietnam Syndrome; War Powers Act (1973); permanent deep distrust of government'},
     shared:['Both were Cold War proxy conflicts against communist forces backed by USSR/China','Both were fought without a formal congressional declaration of war','Both used containment as the primary strategic justification','Both divided the American public and had major effects on domestic politics']
+  },
+  'Puritans vs. Chesapeake Settlers': {
+    a:{n:'New England Puritans',p:'P1&2',Motive:'Religious — build a "City upon a Hill"',Society:'Families, close-knit towns, high literacy',Economy:'Subsistence farming, fishing, shipbuilding, trade',Government:'Town meetings; church-centered community',Labor:'Family labor; few enslaved people'},
+    b:{n:'Chesapeake Colonists',p:'P1&2',Motive:'Economic — profit from tobacco',Society:'Mostly young single men; high mortality; scattered plantations',Economy:'Cash-crop tobacco for export',Government:'House of Burgesses (1619); planter elite dominated',Labor:'Indentured servants → enslaved Africans after 1676'},
+    shared:['Both were English colonies with representative institutions','Both displaced Native peoples and fought wars over land','Both operated within the British mercantilist system']
+  },
+  'Gilded Age vs. Progressive Era': {
+    a:{n:'Gilded Age (1865–1900)',p:'P6',Government:'Laissez-faire; weak federal regulation',Ideology:'Social Darwinism; Gospel of Wealth',Business:'Rise of trusts and monopolies (Standard Oil, Carnegie Steel)',Reform:'Grange, Populists, early labor unions — mostly unsuccessful'},
+    b:{n:'Progressive Era (1900–1920)',p:'P7',Government:'Active regulation of business and society',Ideology:'Expertise, efficiency, and government as a tool for the public good',Business:'Trust-busting, Meat Inspection Act, FTC, Federal Reserve',Reform:'16th–19th Amendments; muckrakers; settlement houses — many successes'},
+    shared:['Both grappled with the effects of industrialization and urbanization','Many Progressive goals (income tax, direct election) came from Populist platforms','Both largely ignored or accepted racial segregation']
   },
 };
 
@@ -1193,7 +1625,7 @@ function initDash() {
         <div style="font-size:.78rem;color:var(--text2);margin-top:5px">${S.qhist.length} quiz${S.qhist.length!==1?'es':''} taken</div>
       </div>
       <div class="stat-card">
-        <div style="margin-bottom:8px"><span class="streak-chip">🔥 ${S.streak.count} day streak</span></div>
+        <div style="margin-bottom:8px"><span class="streak-chip">🔥 ${currentStreak()} day streak</span></div>
         <div class="stat-label">Study Streak</div>
       </div>
     </div>
@@ -1207,8 +1639,39 @@ function initDash() {
     </div>
     <div class="btn-row">
       <button class="btn btn-ghost btn-sm" onclick="exportProgress()">📥 Export Progress</button>
-      <button class="btn btn-ghost btn-sm" onclick="if(confirm('Reset ALL progress? Cannot be undone.')){localStorage.removeItem('apush-s5');localStorage.removeItem('apush-boss5');S={mastered:{},srW:{},qhist:[],streak:{date:'',count:0}};initDash();}">Reset All</button>
+      <button class="btn btn-ghost btn-sm" onclick="backupProgress()" title="Download a backup file you can restore on any device">💾 Back Up</button>
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer" title="Restore from a backup file">📂 Restore<input type="file" accept=".json,application/json" style="display:none" onchange="restoreProgress(this)"></label>
+      <button class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="if(confirm('Reset ALL progress? Cannot be undone.')){localStorage.removeItem('apush-s5');localStorage.removeItem('apush-boss5');S={mastered:{},srW:{},qhist:[],streak:{date:'',count:0},daily:{date:'',n:0}};fcPool=[];initDash();toast('Progress reset');}">Reset All</button>
     </div>`;
+}
+
+const BACKUP_KEYS = ['apush-s5','apush-boss5','apush5-myc','apush-theme','apush-fcopts','apush-qopts'];
+function backupProgress() {
+  const data = { app: 'apush-hub', version: 4, saved: new Date().toISOString(), store: {} };
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (BACKUP_KEYS.includes(k) || k.startsWith('apush5-note-')) data.store[k] = localStorage.getItem(k);
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  a.download = `APUSH_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
+  toast('💾 Backup downloaded', 'ok');
+}
+function restoreProgress(input) {
+  const f = input.files && input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (d.app !== 'apush-hub' || !d.store) throw new Error('bad file');
+      if (!confirm('Restore this backup? It will replace your current progress, notes and custom cards.')) return;
+      Object.entries(d.store).forEach(([k, v]) => { if (BACKUP_KEYS.includes(k) || k.startsWith('apush5-note-')) localStorage.setItem(k, v); });
+      toast('✅ Backup restored — reloading…', 'ok');
+      setTimeout(() => location.reload(), 900);
+    } catch (e) { toast('That file isn\'t a valid APUSH Hub backup.', 'err'); }
+  };
+  r.readAsText(f);
+  input.value = '';
 }
 
 function exportProgress() {
@@ -1217,7 +1680,7 @@ function exportProgress() {
   let out = `APUSH Study Hub — Progress Report\nGenerated: ${new Date().toLocaleString()}\n${'='.repeat(44)}\n\n`;
   out += `Cards Mastered: ${mastered}/${FC_DATA.length} (${FC_DATA.length?Math.round(mastered/FC_DATA.length*100):0}%)\n`;
   out += `Avg Quiz Score: ${S.qhist.length?Math.round(S.qhist.reduce((s,q)=>s+q.pct,0)/S.qhist.length):0}%\n`;
-  out += `Study Streak: ${S.streak.count} days\n\nPeriod Mastery:\n`;
+  out += `Study Streak: ${currentStreak()} days\n\nPeriod Mastery:\n`;
   ['P1&2','P3','P4','P5','P6','P7','P8&9'].forEach(p => {
     const c = FC_DATA.filter(x => x.p === p);
     const m = c.filter(x => (S.mastered[x.q]||0) >= 2).length;
@@ -1225,7 +1688,7 @@ function exportProgress() {
   });
   out += `\nBoss Challenge:\n`;
   ['P1&2','P3','P4','P5','P6','P7','P8&9'].forEach(p => {
-    out += `  ${p}: ${boss[p]||0}% ${(boss[p]||0)>=80?'✓ UNLOCKED':''}\n`;
+    out += `  ${p}: ${boss[p]||0}% ${(boss[p]||0)>=80?'✓ CLEARED':''}\n`;
   });
   out += `\nQuiz History:\n`;
   S.qhist.slice(0,15).forEach(h => { out += `  ${h.date} · ${h.period} · ${h.score}/${h.total} (${h.pct}%)\n`; });
@@ -1238,64 +1701,134 @@ function exportProgress() {
 // FLASHCARDS
 // ═══════════════════════════════════════════════════════
 let fcPool = [], fcIdx = 0, fcPeriod = 'All';
+const FC_OPTS = Object.assign({ reverse:false, hideMastered:false, mineOnly:false }, JSON.parse(localStorage.getItem('apush-fcopts') || '{}'));
 
 function getWeight(card) { return Math.max(1, 5 - (S.srW[card.q] || 0)); }
 
+// Each card appears once; weaker cards are weighted toward the front of the deck.
 function buildFCPool(period) {
-  const base = period === 'All' ? [...FC_DATA] : FC_DATA.filter(c => c.p === period);
-  const pool = [];
-  base.forEach(c => { for (let i = 0; i < getWeight(c); i++) pool.push(c); });
-  return shuffle(pool);
+  let base = period === 'All' ? [...FC_DATA] : FC_DATA.filter(c => c.p === period);
+  if (FC_OPTS.mineOnly) base = base.filter(c => c.custom);
+  if (FC_OPTS.hideMastered) base = base.filter(c => (S.mastered[c.q] || 0) < 2);
+  return base
+    .map(c => ({ c, k: Math.pow(Math.random(), 1 / getWeight(c)) }))
+    .sort((a, b) => b.k - a.k)
+    .map(x => x.c);
+}
+
+function fcToggle(key) {
+  FC_OPTS[key] = !FC_OPTS[key];
+  localStorage.setItem('apush-fcopts', JSON.stringify(FC_OPTS));
+  syncFCToggles();
+  if (key !== 'reverse') { fcPool = buildFCPool(fcPeriod); fcIdx = 0; }
+  renderFC();
+}
+function syncFCToggles() {
+  document.getElementById('fc-rev').classList.toggle('on', FC_OPTS.reverse);
+  document.getElementById('fc-hidem').classList.toggle('on', FC_OPTS.hideMastered);
+  document.getElementById('fc-mine').classList.toggle('on', FC_OPTS.mineOnly);
 }
 
 function initFC() {
-  buildFilter('fc-filter', p => { fcPeriod = p; fcIdx = 0; fcPool = buildFCPool(p); document.getElementById('fc-wrap').classList.remove('flipped'); renderFC(); });
-  if (!fcPool.length) fcPool = buildFCPool('All');
+  buildFilter('fc-filter', p => { fcPeriod = p; fcIdx = 0; fcPool = buildFCPool(p); renderFC(); });
+  document.querySelectorAll('#fc-filter .pf-btn').forEach(b => b.classList.toggle('on', b.textContent === fcPeriod));
+  syncFCToggles();
+  if (!fcPool.length) fcPool = buildFCPool(fcPeriod);
   renderFC();
 }
 
 function renderFC() {
-  if (!fcPool.length) return;
-  const c = fcPool[fcIdx];
-  document.getElementById('fc-front-text').textContent = c.q;
-  document.getElementById('fc-back-text').textContent = c.a;
-  document.getElementById('fc-period-badge').textContent = c.p;
-  document.getElementById('fc-counter').textContent = `Card ${fcIdx + 1} of ${fcPool.length}`;
+  const wrap = document.getElementById('fc-wrap');
+  wrap.classList.remove('flipped');
   const m = FC_DATA.filter(c => (S.mastered[c.q] || 0) >= 2).length;
   document.getElementById('fc-bar').style.width = FC_DATA.length ? Math.round(m / FC_DATA.length * 100) + '%' : '0%';
-  document.getElementById('fc-mastery').textContent = `✓ ${m} / ${FC_DATA.length} cards mastered`;
-  document.getElementById('fc-wrap').classList.remove('flipped');
+  document.getElementById('fc-mastery').textContent = `✓ ${m} / ${FC_DATA.length} cards mastered · today: ${todayCount()}/${DAILY_GOAL}`;
+  if (!fcPool.length) {
+    const msg = FC_OPTS.mineOnly ? 'No custom cards here yet — add some in My Cards.' : FC_OPTS.hideMastered ? '🎉 Every card in this set is mastered!' : 'No cards in this set.';
+    document.getElementById('fc-front-text').textContent = msg;
+    document.getElementById('fc-back-text').textContent = msg;
+    document.getElementById('fc-period-badge').textContent = fcPeriod;
+    document.getElementById('fc-counter').textContent = '0 cards';
+    document.getElementById('fc-dots').innerHTML = '';
+    return;
+  }
+  if (fcIdx >= fcPool.length) fcIdx = 0;
+  const c = fcPool[fcIdx];
+  const [front, back] = FC_OPTS.reverse ? [c.a, c.q] : [c.q, c.a];
+  document.getElementById('fc-front-text').textContent = front;
+  document.getElementById('fc-back-text').textContent = back;
+  document.querySelector('.fc-front .fc-label').textContent = FC_OPTS.reverse ? 'Answer — what is it?' : 'Question';
+  document.querySelector('.fc-back .fc-label').textContent = FC_OPTS.reverse ? 'Question' : 'Answer';
+  document.getElementById('fc-period-badge').innerHTML = esc(c.p) + (c.custom ? '<span class="fc-custom-tag">· MINE</span>' : '');
+  document.getElementById('fc-counter').textContent = `Card ${fcIdx + 1} of ${fcPool.length}`;
+  const lvl = Math.min(5, S.mastered[c.q] || 0);
+  document.getElementById('fc-dots').innerHTML = [0,1,2,3,4].map(i => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('');
+  document.getElementById('fc-dots').title = `Mastery level ${lvl}/5`;
 }
 
-function fcFlip() { document.getElementById('fc-wrap').classList.toggle('flipped'); }
-function fcNext() { fcIdx = (fcIdx + 1) % fcPool.length; renderFC(); }
-function fcPrev() { fcIdx = (fcIdx - 1 + fcPool.length) % fcPool.length; renderFC(); }
-function fcShuffle() { fcPool = buildFCPool(fcPeriod); fcIdx = 0; renderFC(); }
+function fcFlip() { if (fcPool.length) document.getElementById('fc-wrap').classList.toggle('flipped'); }
+function fcNext() { if (!fcPool.length) return; fcIdx = (fcIdx + 1) % fcPool.length; renderFC(); }
+function fcPrev() { if (!fcPool.length) return; fcIdx = (fcIdx - 1 + fcPool.length) % fcPool.length; renderFC(); }
+function fcShuffle() { fcPool = buildFCPool(fcPeriod); fcIdx = 0; renderFC(); toast('🔀 Deck shuffled'); }
 
 function fcMark(got) {
+  if (!fcPool.length) return;
   const c = fcPool[fcIdx];
   if (!S.srW[c.q]) S.srW[c.q] = 0;
   if (!S.mastered[c.q]) S.mastered[c.q] = 0;
   if (got) { S.srW[c.q] = Math.min(5, S.srW[c.q] + 1); S.mastered[c.q] = Math.min(5, S.mastered[c.q] + 1); }
   else { S.srW[c.q] = Math.max(0, S.srW[c.q] - 1); }
-  saveS(); fcNext();
+  logStudy();
+  if (FC_OPTS.hideMastered && S.mastered[c.q] >= 2) { fcPool.splice(fcIdx, 1); renderFC(); }
+  else fcNext();
 }
+
+// Swipe support on touch devices: left = next, right = previous
+(function () {
+  let sx = 0, sy = 0, moved = false;
+  document.addEventListener('touchstart', e => {
+    if (!e.target.closest('#fc-wrap')) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!e.target.closest('#fc-wrap')) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { e.preventDefault(); dx < 0 ? fcNext() : fcPrev(); }
+  });
+})();
 
 // ═══════════════════════════════════════════════════════
 // QUIZ
 // ═══════════════════════════════════════════════════════
-let qPool = [], qIdx = 0, qScore = 0, qAnswered = false, qTimer = null, qTime = 30, qPeriod = 'All';
+let qPool = [], qIdx = 0, qScore = 0, qAnswered = false, qTimer = null, qTime = 30, qPeriod = 'All', qMissed = [];
+const Q_OPTS = Object.assign({ len: 10, timed: true }, JSON.parse(localStorage.getItem('apush-qopts') || '{}'));
 
 function initQuiz() {
   buildFilter('quiz-filter', p => { qPeriod = p; startQuiz(); });
+  document.querySelectorAll('#quiz-filter .pf-btn').forEach(b => b.classList.toggle('on', b.textContent === qPeriod));
   startQuiz();
+}
+
+function setQOpt(k, v) {
+  Q_OPTS[k] = v;
+  localStorage.setItem('apush-qopts', JSON.stringify(Q_OPTS));
+  startQuiz();
+}
+
+function quizSetupHTML() {
+  const lens = [[10,'10'],[20,'20'],[0,'All']];
+  return `<div class="quiz-setup">
+    <span>Length <span class="seg">${lens.map(([v,l]) => `<button class="${Q_OPTS.len===v?'on':''}" onclick="setQOpt('len',${v})">${l}</button>`).join('')}</span></span>
+    <span>Timer <span class="seg"><button class="${Q_OPTS.timed?'on':''}" onclick="setQOpt('timed',true)">30s</button><button class="${!Q_OPTS.timed?'on':''}" onclick="setQOpt('timed',false)">Off</button></span></span>
+  </div>`;
 }
 
 function startQuiz() {
   clearInterval(qTimer);
   const pool = qPeriod === 'All' ? QUIZ_DATA : QUIZ_DATA.filter(q => q.p === qPeriod);
-  qPool = shuffle([...pool]).slice(0, Math.min(10, pool.length));
-  qIdx = 0; qScore = 0;
+  const n = Q_OPTS.len ? Math.min(Q_OPTS.len, pool.length) : pool.length;
+  qPool = shuffle([...pool]).slice(0, n);
+  qIdx = 0; qScore = 0; qMissed = [];
   renderQuestion();
 }
 
@@ -1305,13 +1838,14 @@ function renderQuestion() {
   qAnswered = false; qTime = 30;
   const q = qPool[qIdx];
   document.getElementById('quiz-content').innerHTML = `
+    ${qIdx === 0 ? quizSetupHTML() : ''}
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-        <span style="font-size:.78rem;color:var(--text2)">Q ${qIdx+1} of ${qPool.length} &nbsp;<span class="badge badge-blue">${q.p}</span></span>
-        <span class="quiz-timer" id="qtimer">⏱ ${qTime}s</span>
+        <span style="font-size:.78rem;color:var(--text2)">Q ${qIdx+1} of ${qPool.length} &nbsp;<span class="badge badge-blue">${q.p}</span> &nbsp;<span class="badge badge-green">${qScore} correct</span></span>
+        ${Q_OPTS.timed ? `<span class="quiz-timer" id="qtimer">⏱ ${qTime}s</span>` : '<span class="quiz-timer">∞ untimed</span>'}
       </div>
       <div class="pbar-wrap" style="margin-bottom:14px">
-        <div class="pbar-fill" style="width:${qIdx/qPool.length*100}%;background:var(--blue)"></div>
+        <div class="pbar-fill" style="width:${qIdx/qPool.length*100}%;background:var(--grad)"></div>
       </div>
       <div class="quiz-question">${q.q}</div>
       <div class="quiz-options">
@@ -1322,6 +1856,7 @@ function renderQuestion() {
         <button class="btn btn-primary btn-sm" onclick="qIdx++;renderQuestion()">${qIdx+1<qPool.length?'Next →':'See Results →'}</button>
       </div>
     </div>`;
+  if (!Q_OPTS.timed) return;
   qTimer = setInterval(() => {
     qTime--;
     const el = document.getElementById('qtimer');
@@ -1335,22 +1870,39 @@ function renderQuestion() {
 function timeoutQuestion() {
   qAnswered = true;
   const q = qPool[qIdx];
-  document.querySelectorAll('.quiz-opt').forEach((btn, i) => { btn.disabled = true; if (i === q.a) btn.classList.add('correct'); });
+  qMissed.push({ q, pick: -1 });
+  document.querySelectorAll('#quiz-content .quiz-opt').forEach((btn, i) => { btn.disabled = true; if (i === q.a) btn.classList.add('correct'); });
   document.getElementById('qexp').classList.add('on');
   document.getElementById('qnext').style.display = 'block';
+  logStudy();
 }
 
 function pickAnswer(i) {
   if (qAnswered) return;
   clearInterval(qTimer); qAnswered = true;
-  const q = qPool[qIdx]; const correct = i === q.a; if (correct) qScore++;
-  document.querySelectorAll('.quiz-opt').forEach((btn, j) => {
+  const q = qPool[qIdx]; const correct = i === q.a;
+  if (correct) qScore++; else qMissed.push({ q, pick: i });
+  document.querySelectorAll('#quiz-content .quiz-opt').forEach((btn, j) => {
     btn.disabled = true;
     if (j === q.a) btn.classList.add('correct');
     else if (j === i && !correct) btn.classList.add('wrong');
   });
   document.getElementById('qexp').classList.add('on');
   document.getElementById('qnext').style.display = 'block';
+  logStudy();
+}
+
+function reviewHTML(missed) {
+  if (!missed.length) return '';
+  return `<div style="margin-top:22px;text-align:left">
+    <h3 class="section-title">Review what you missed (${missed.length})</h3>
+    ${missed.map(({ q, pick }) => `<div class="review-item">
+      <div class="ri-q">${q.q} <span class="badge badge-blue">${q.p}</span></div>
+      ${pick >= 0 ? `<div class="ri-y">✗ You picked: ${q.o[pick]}</div>` : '<div class="ri-y">⏱ Time ran out</div>'}
+      <div class="ri-a">✓ Correct: ${q.o[q.a]}</div>
+      <div class="ri-e">${q.e}</div>
+    </div>`).join('')}
+  </div>`;
 }
 
 function renderQuizResult() {
@@ -1370,32 +1922,61 @@ function renderQuizResult() {
         <button class="btn btn-ghost" onclick="go('dash')">Dashboard</button>
         <button class="btn btn-ghost" onclick="go('fc')">Flashcards</button>
       </div>
+      ${reviewHTML(qMissed)}
     </div>`;
 }
 
 // ═══════════════════════════════════════════════════════
 // TIMELINE
 // ═══════════════════════════════════════════════════════
-let tlKey = 'P3', tlDrag = null;
+let tlKey = 'P1&2', tlDrag = null, tlPicked = null;
 
 function initTL() {
-  buildFilter('tl-filter', p => { const k = TL_SETS[p] ? p : 'P3'; tlKey = k; loadTL(k); });
-  loadTL('P3');
+  buildFilter('tl-filter', p => {
+    const keys = Object.keys(TL_SETS);
+    const k = TL_SETS[p] ? p : keys[Math.floor(Math.random() * keys.length)];
+    loadTL(k);
+  });
+  // "All" = random set, so relabel it
+  const allBtn = document.querySelector('#tl-filter .pf-btn');
+  if (allBtn) allBtn.textContent = '🎲 Random';
+  document.querySelectorAll('#tl-filter .pf-btn').forEach(b => b.classList.toggle('on', b.textContent === tlKey));
+  loadTL(tlKey);
+}
+
+// Tap-to-place: tap an event to pick it up, tap a slot to drop it; tap a placed event to send it back.
+function tlTap(ev) {
+  const el = ev.target.closest('.tl-event');
+  const slot = ev.target.closest('.tl-drop');
+  if (el && el.parentElement.id === 'tl-pool') {
+    document.querySelectorAll('.tl-event.picked').forEach(x => x.classList.remove('picked'));
+    if (tlPicked === el) { tlPicked = null; return; }
+    tlPicked = el; el.classList.add('picked'); return;
+  }
+  if (slot) {
+    if (tlPicked) {
+      tlDrag = tlPicked; tlPicked.classList.remove('picked'); tlPicked = null;
+      tlDrop({ preventDefault(){} }, +slot.id.replace('tslot', ''));
+    } else if (el) {
+      el.draggable = true; slot.classList.remove('filled','correct','wrong'); slot.textContent = 'Drop here';
+      document.getElementById('tl-pool').appendChild(el);
+    }
+  }
 }
 
 function loadTL(key) {
-  tlKey = key;
+  tlKey = key; tlPicked = null;
   const s = TL_SETS[key]; if (!s) return;
   const shuffled = shuffle([...s.events]);
   document.getElementById('tl-content').innerHTML = `
     <div style="font-weight:600;color:var(--blue);margin-bottom:9px;font-family:'IBM Plex Mono',monospace">${s.label}</div>
     <div class="info-box">Drag events from the pool below into the numbered slots in the correct order (1 = earliest).</div>
     <div style="font-size:.69rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:6px">Events to sort:</div>
-    <div class="tl-pool" id="tl-pool">
+    <div class="tl-pool" id="tl-pool" onclick="tlTap(event)">
       ${shuffled.map(e => `<div class="tl-event" draggable="true" data-id="${e.id}" data-year="${e.y}">${e.t}</div>`).join('')}
     </div>
     <div style="font-size:.69rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:6px">Chronological order (1 = earliest):</div>
-    <div class="tl-slots">
+    <div class="tl-slots" onclick="tlTap(event)">
       ${s.events.map((_, i) => `
         <div class="tl-slot-row">
           <div class="tl-slot-num">${i+1}</div>
@@ -1423,10 +2004,14 @@ function tlDrop(e, i) {
   slot.classList.remove('over');
   if (!tlDrag) return;
   const existing = slot.querySelector('.tl-event');
-  if (existing) { existing.draggable = true; document.getElementById('tl-pool').appendChild(existing); }
+  if (existing === tlDrag) { tlDrag = null; return; }
+  const from = tlDrag.closest('.tl-drop');
+  if (from) { from.classList.remove('filled','correct','wrong'); from.textContent = 'Drop here'; }
+  if (existing && from) { from.textContent = ''; from.classList.add('filled'); from.appendChild(existing); }  // swap
+  else if (existing) document.getElementById('tl-pool').appendChild(existing);
   slot.innerHTML = '';
+  slot.classList.remove('correct','wrong');
   slot.classList.add('filled');
-  tlDrag.draggable = false;
   slot.appendChild(tlDrag);
   tlDrag = null;
 }
@@ -1459,7 +2044,7 @@ let mAttempts = 0, mElapsed = 0, mTimer = null;
 function initMatch() {
   buildFilter('match-filter', p => {
     const valid = Object.keys(MATCH_SETS);
-    mPeriod = valid.includes(p) ? p : valid[0];
+    mPeriod = valid.includes(p) ? p : valid[Math.floor(Math.random() * valid.length)];
     startMatch();
   });
   startMatch();
@@ -1485,13 +2070,13 @@ function startMatch() {
       <div>
         <div class="match-col-label">Terms</div>
         <div style="display:flex;flex-direction:column;gap:5px">
-          ${terms.map(t => `<div class="match-card" onclick="pickMatch(this,'term',${JSON.stringify(t)})">${t}</div>`).join('')}
+          ${terms.map(t => `<div class="match-card" onclick="pickMatch(this,'term',${set.findIndex(s => s.term === t)})">${t}</div>`).join('')}
         </div>
       </div>
       <div>
         <div class="match-col-label">Definitions</div>
         <div style="display:flex;flex-direction:column;gap:5px">
-          ${defs.map(d => `<div class="match-card" onclick="pickMatch(this,'def',${JSON.stringify(d)})">${d}</div>`).join('')}
+          ${defs.map(d => `<div class="match-card" onclick="pickMatch(this,'def',${set.findIndex(s => s.def === d)})">${d}</div>`).join('')}
         </div>
       </div>
     </div>
@@ -1512,11 +2097,10 @@ function pickMatch(el, side, val) {
     }
     mAttempts++;
     document.getElementById('m-attempts').textContent = mAttempts;
-    const term = side === 'def' ? mSel : val;
-    const def = side === 'def' ? val : mSel;
-    const pair = set.find(s => s.term === term && s.def === def);
+    // val / mSel are indexes into the set; a correct match is the same index on both sides
+    const pair = val === mSel ? set[val] : null;
     if (pair) {
-      mMatched.add(term);
+      mMatched.add(pair.term);
       document.querySelectorAll('#match-content .match-card.selected').forEach(c => { c.classList.remove('selected'); c.classList.add('matched'); });
       el.classList.add('matched');
       document.getElementById('m-matched').textContent = mMatched.size;
@@ -1611,31 +2195,41 @@ let bossAnswered = false, bossTimer = null, bossTime = 30;
 
 function initBoss() {
   const boss = getBoss();
+  const cleared = BOSS_PERIODS.filter(p => (boss[p] || 0) >= BOSS_PASS).length;
+  const fb = boss.FINAL || 0;
   document.getElementById('boss-content').innerHTML = `
-    <div class="info-box">Score <strong>80%+</strong> on each period to unlock the next one.</div>
+    <div class="info-box">🔓 All periods are unlocked. Score <strong>${BOSS_PASS}%+</strong> to clear a period · <strong>${cleared}/${BOSS_PERIODS.length}</strong> cleared so far.</div>
     <div class="boss-grid">
-      ${BOSS_PERIODS.map((p, i) => {
-        const prev = i === 0 || (boss[BOSS_PERIODS[i-1]] || 0) >= BOSS_PASS;
+      ${BOSS_PERIODS.map(p => {
         const score = boss[p] || 0;
-        const cleared = score >= BOSS_PASS;
-        const locked = !prev && !cleared;
-        return `<div class="boss-card ${cleared?'cleared':locked?'locked':'unlocked'}" ${!locked?`onclick="startBoss('${p}')"`:''}">
-          <div class="boss-icon">${cleared?'✅':locked?'🔒':'⚔️'}</div>
+        const done = score >= BOSS_PASS;
+        const n = QUIZ_DATA.filter(q => q.p === p).length;
+        return `<div class="boss-card ${done ? 'cleared' : 'unlocked'}" onclick="startBoss('${p}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')startBoss('${p}')">
+          <div class="boss-icon">${done ? '✅' : '⚔️'}</div>
           <div class="boss-period">${p}</div>
-          <div class="boss-best">Best: ${score}%</div>
-          <div class="boss-bar-wrap"><div class="boss-bar-fill" style="width:${score}%;background:${cleared?'var(--green)':'var(--blue)'}"></div></div>
-          <div class="boss-hint">${locked?'Unlock previous period first':cleared?'Click to replay':'Click to attempt'}</div>
+          <div class="boss-best">Best: ${score}% · ${Math.min(8, n)} Qs</div>
+          <div class="boss-bar-wrap"><div class="boss-bar-fill" style="width:${score}%;background:${done ? 'var(--green)' : 'var(--blue)'}"></div></div>
+          <div class="boss-hint">${done ? 'Cleared — click to replay' : 'Click to attempt'}</div>
         </div>`;
       }).join('')}
+      <div class="boss-card final ${fb >= BOSS_PASS ? 'cleared' : 'unlocked'}" onclick="startBoss('FINAL')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')startBoss('FINAL')">
+        <div class="boss-icon">${fb >= BOSS_PASS ? '👑' : '🐉'}</div>
+        <div class="boss-period">FINAL BOSS — All Periods</div>
+        <div class="boss-best">Best: ${fb}% · 20 questions from every period</div>
+        <div class="boss-bar-wrap" style="max-width:320px;margin:0 auto 4px"><div class="boss-bar-fill" style="width:${fb}%;background:var(--purple)"></div></div>
+        <div class="boss-hint">${cleared === BOSS_PERIODS.length ? 'You cleared every period — prove it!' : 'Open to everyone — the ultimate exam warm-up'}</div>
+      </div>
     </div>
     <div id="boss-quiz"></div>`;
 }
 
 function startBoss(period) {
+  clearInterval(bossTimer);
+  document.activeElement?.blur?.();
   bossPeriod = period;
-  const pool = QUIZ_DATA.filter(q => q.p === period);
-  if (!pool.length) { alert('No questions for this period yet!'); return; }
-  bossPool = shuffle([...pool]).slice(0, Math.min(8, pool.length));
+  const pool = period === 'FINAL' ? QUIZ_DATA : QUIZ_DATA.filter(q => q.p === period);
+  if (!pool.length) { toast('No questions for this period yet!', 'err'); return; }
+  bossPool = shuffle([...pool]).slice(0, Math.min(period === 'FINAL' ? 20 : 8, pool.length));
   bossIdx = 0; bossScore = 0;
   document.getElementById('boss-quiz').scrollIntoView({ behavior:'smooth' });
   renderBossQ();
@@ -1649,7 +2243,7 @@ function renderBossQ() {
   document.getElementById('boss-quiz').innerHTML = `
     <div class="card" style="margin-top:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <span style="font-size:.78rem;color:var(--text2)">Boss Q ${bossIdx+1}/${bossPool.length} · <strong style="color:var(--gold)">${bossPeriod}</strong></span>
+        <span style="font-size:.78rem;color:var(--text2)">Boss Q ${bossIdx+1}/${bossPool.length} · <strong style="color:var(--gold)">${bossPeriod === 'FINAL' ? 'FINAL BOSS' : bossPeriod}</strong> · <span class="badge badge-blue">${q.p}</span></span>
         <span class="quiz-timer" id="boss-timer">⏱ ${bossTime}s</span>
       </div>
       <div class="quiz-question">${q.q}</div>
@@ -1675,6 +2269,7 @@ function renderBossQ() {
         document.querySelectorAll('#boss-quiz .quiz-opt').forEach((btn, i) => { btn.disabled = true; if (i === q.a) btn.classList.add('correct'); });
         document.getElementById('boss-exp').classList.add('on');
         document.getElementById('boss-next').style.display = 'block';
+        logStudy();
       }
     }
   }, 1000);
@@ -1684,6 +2279,7 @@ function pickBoss(i) {
   if (bossAnswered) return;
   clearInterval(bossTimer); bossAnswered = true;
   const q = bossPool[bossIdx]; const ok = i === q.a; if (ok) bossScore++;
+  logStudy();
   document.querySelectorAll('#boss-quiz .quiz-opt').forEach((btn, j) => {
     btn.disabled = true;
     if (j === q.a) btn.classList.add('correct');
@@ -1698,14 +2294,16 @@ function endBoss() {
   const pct = Math.round(bossScore / bossPool.length * 100);
   const boss = getBoss(); boss[bossPeriod] = Math.max(boss[bossPeriod] || 0, pct); saveBoss(boss);
   if (pct >= BOSS_PASS) confetti();
+  recordQuiz(bossPeriod === 'FINAL' ? 'Final Boss' : bossPeriod + ' Boss', bossScore, bossPool.length);
+  initBoss();
   document.getElementById('boss-quiz').innerHTML = `
     <div class="card" style="margin-top:16px;text-align:center;padding:36px">
       <div style="font-family:'Playfair Display',serif;font-size:3.5rem;color:${pct>=BOSS_PASS?'var(--green)':'var(--red)'};line-height:1;margin-bottom:7px">${pct}%</div>
-      <div style="margin-bottom:6px;font-size:1rem">${pct>=BOSS_PASS?'🏆 Period Cleared!':'Score 80% to unlock the next period.'}</div>
+      <div style="margin-bottom:6px;font-size:1rem">${pct>=BOSS_PASS?(bossPeriod==='FINAL'?'👑 Final Boss defeated!':'🏆 Period Cleared!'):'Score '+BOSS_PASS+'% to clear this boss — you\'ve got this.'}</div>
       <div style="color:var(--text2);margin-bottom:20px">${bossScore}/${bossPool.length} correct</div>
       <div class="btn-row" style="justify-content:center">
         <button class="btn btn-primary" onclick="startBoss('${bossPeriod}')">Try Again</button>
-        <button class="btn btn-ghost" onclick="initBoss()">Back to Map</button>
+        <button class="btn btn-ghost" onclick="initBoss();window.scrollTo({top:0,behavior:'smooth'})">Back to Map</button>
       </div>
     </div>`;
 }
@@ -1749,8 +2347,8 @@ function renderWSCard() {
   document.getElementById('ws-drill').innerHTML = `
     <div class="card">
       <div style="font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:7px;font-family:'IBM Plex Mono',monospace">⚠️ Weak Card · ${wsIdx+1}/${wsPool.length} · ${c.p}</div>
-      <div style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:13px;color:var(--text)">${c.q}</div>
-      <div id="ws-answer" style="display:none;padding:11px;background:var(--blue-dim);border-radius:9px;font-size:.85rem;margin-bottom:13px;color:var(--text)">${c.a}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:13px;color:var(--text)">${esc(c.q)}</div>
+      <div id="ws-answer" style="display:none;padding:11px;background:var(--blue-dim);border-radius:9px;font-size:.85rem;margin-bottom:13px;color:var(--text)">${esc(c.a)}</div>
       <div class="btn-row">
         <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ws-answer').style.display='block'">Show Answer</button>
         <button class="btn btn-red btn-sm" onclick="wsMark(0)">😰 Still Hard</button>
@@ -1765,7 +2363,7 @@ function wsMark(ok) {
   if (!S.mastered[c.q]) S.mastered[c.q] = 0;
   if (ok) { S.srW[c.q] = Math.min(5, S.srW[c.q]+1); S.mastered[c.q] = Math.min(5, S.mastered[c.q]+1); }
   else S.srW[c.q] = Math.max(0, S.srW[c.q]-1);
-  saveS(); wsIdx++; renderWSCard();
+  logStudy(); wsIdx++; renderWSCard();
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1951,7 +2549,8 @@ function renderMyC() {
       <label>Question / Term</label>
       <input type="text" id="myc-q" placeholder="e.g. What was the XYZ Affair?">
       <label>Answer / Definition</label>
-      <textarea id="myc-a" placeholder="e.g. French agents demanded a bribe — 'Millions for defense, not a cent for tribute!'"></textarea>
+      <textarea id="myc-a" placeholder="e.g. French agents demanded a bribe — 'Millions for defense, not a cent for tribute!'" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey))addMyCard()"></textarea>
+      <div style="font-size:.7rem;color:var(--text3);margin:-4px 0 8px">Tip: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to add quickly</div>
       <button class="btn btn-primary" onclick="addMyCard()">Add Card</button>
     </div>
     ${cards.length
@@ -1959,13 +2558,14 @@ function renderMyC() {
          ${cards.map((c, i) => `
            <div class="myc-item">
              <div style="flex:1">
-               <div class="myc-q">${c.q}</div>
-               <div class="myc-a">${c.a}</div>
-               <div class="myc-meta">${c.p} · Custom</div>
+               <div class="myc-q">${esc(c.q)}</div>
+               <div class="myc-a">${esc(c.a)}</div>
+               <div class="myc-meta">${esc(c.p)} · Custom</div>
              </div>
-             <button class="myc-del" onclick="deleteMyCard(${i})">🗑</button>
+             <button class="myc-del" onclick="deleteMyCard(${i})" title="Delete card" aria-label="Delete card">🗑</button>
            </div>`).join('')}
-         <div style="margin-top:10px"><button class="btn btn-ghost btn-sm" onclick="if(confirm('Clear all custom cards?')){const cc=getMyCards();cc.forEach(c=>{const i=FC_DATA.findIndex(x=>x.custom&&x.q===c.q);if(i>-1)FC_DATA.splice(i,1);});setMyCards([]);renderMyC();}">Clear All Custom Cards</button></div>`
+         <div style="margin-top:10px"><button class="btn btn-ghost btn-sm" onclick="if(confirm('Clear all custom cards?')){const cc=getMyCards();cc.forEach(c=>{const i=FC_DATA.findIndex(x=>x.custom&&x.q===c.q);if(i>-1)FC_DATA.splice(i,1);});setMyCards([]);fcPool=[];renderMyC();toast('Custom cards cleared');}">Clear All Custom Cards</button>
+           <button class="btn btn-primary btn-sm" onclick="FC_OPTS.mineOnly=true;localStorage.setItem('apush-fcopts',JSON.stringify(FC_OPTS));fcPool=[];go('fc')">🃏 Study My Cards</button></div>`
       : '<div class="empty-state" style="padding:24px"><div class="es-icon">✏️</div>No custom cards yet. Add some above!</div>'}`;
 }
 
@@ -1973,18 +2573,23 @@ function addMyCard() {
   const q = (document.getElementById('myc-q').value || '').trim();
   const a = (document.getElementById('myc-a').value || '').trim();
   const p = document.getElementById('myc-period').value;
-  if (!q || !a) { alert('Please fill in both the question and the answer.'); return; }
+  if (!q || !a) { toast('Please fill in both the question and the answer.', 'err'); return; }
+  if (FC_DATA.some(c => c.q.toLowerCase() === q.toLowerCase())) { toast('A card with that question already exists.', 'err'); return; }
   const cards = getMyCards(); cards.unshift({q, a, p, custom: true}); setMyCards(cards);
   if (!FC_DATA.find(c => c.q === q)) FC_DATA.push({p, q, a, custom: true});
+  fcPool = [];
   renderMyC();
-  document.getElementById('myc-q').value = '';
-  document.getElementById('myc-a').value = '';
+  document.getElementById('myc-period').value = p;
+  document.getElementById('myc-q').focus();
+  toast('✅ Card added to your deck', 'ok');
 }
 
 function deleteMyCard(i) {
   const cards = getMyCards(); const r = cards.splice(i, 1)[0]; setMyCards(cards);
   const idx = FC_DATA.findIndex(c => c.custom && c.q === r.q); if (idx > -1) FC_DATA.splice(idx, 1);
+  fcPool = [];
   renderMyC();
+  toast('Card deleted');
 }
 
 // Load custom cards into FC_DATA on start
@@ -2023,11 +2628,12 @@ function initSrch() {
   document.getElementById('srch-content').innerHTML = `
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input class="search-input" id="search-input" type="text" placeholder="Search flashcards, figures, SCOTUS cases, comparisons…" oninput="doSearch(this.value)">
+      <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Search flashcards, quiz questions, figures, SCOTUS cases…" oninput="doSearch(this.value)">
     </div>
     <div class="search-filter-row">
       <button class="sf-btn on" onclick="setSF('all',this)">All</button>
       <button class="sf-btn" onclick="setSF('fc',this)">Flashcards</button>
+      <button class="sf-btn" onclick="setSF('quiz',this)">Quiz</button>
       <button class="sf-btn" onclick="setSF('fig',this)">Figures</button>
       <button class="sf-btn" onclick="setSF('scotus',this)">SCOTUS</button>
       <button class="sf-btn" onclick="setSF('comp',this)">Compare</button>
@@ -2036,6 +2642,17 @@ function initSrch() {
       <div class="empty-state"><div class="es-icon">🔍</div>Start typing to search all content. Press <kbd>/</kbd> anywhere to open.</div>
     </div>`;
   setTimeout(() => document.getElementById('search-input')?.focus(), 80);
+}
+
+// Jump straight to a specific flashcard (from search)
+function openCard(card) {
+  fcPeriod = card.p;
+  FC_OPTS.mineOnly = false; FC_OPTS.hideMastered = false;
+  fcPool = buildFCPool(card.p);
+  const i = fcPool.indexOf(card);
+  if (i > 0) { fcPool.splice(i, 1); fcPool.unshift(card); }
+  fcIdx = 0;
+  go('fc');
 }
 
 function setSF(f, btn) {
@@ -2055,9 +2672,15 @@ function doSearch(q) {
   const ql = q.toLowerCase(); const results = []; searchActions = [];
 
   if (searchFilter === 'all' || searchFilter === 'fc') {
-    FC_DATA.filter(c => c.q.toLowerCase().includes(ql) || c.a.toLowerCase().includes(ql)).slice(0, 8).forEach(c => {
-      searchActions.push(() => go('fc'));
+    FC_DATA.filter(c => c.q.toLowerCase().includes(ql) || c.a.toLowerCase().includes(ql)).slice(0, 10).forEach(c => {
+      searchActions.push(() => openCard(c));
       results.push({type:'Flashcard', period:c.p, title:hl(c.q,q), preview:hl(c.a.substring(0,120),q)});
+    });
+  }
+  if (searchFilter === 'all' || searchFilter === 'quiz') {
+    QUIZ_DATA.filter(x => x.q.toLowerCase().includes(ql) || x.e.toLowerCase().includes(ql)).slice(0, 5).forEach(x => {
+      searchActions.push(() => { qPeriod = x.p; go('quiz'); });
+      results.push({type:'Quiz Question', period:x.p, title:hl(x.q,q), preview:hl('Answer: ' + x.o[x.a],q)});
     });
   }
   if (searchFilter === 'all' || searchFilter === 'fig') {
@@ -2080,10 +2703,10 @@ function doSearch(q) {
   }
 
   if (!results.length) {
-    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text2)">No results for "<strong>${q}</strong>"</div>`;
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text2)">No results for "<strong>${esc(q)}</strong>"</div>`;
     return;
   }
-  el.innerHTML = results.map((r, i) => `
+  el.innerHTML = `<div style="font-size:.72rem;color:var(--text2);margin-bottom:8px;font-family:'IBM Plex Mono',monospace">${results.length} result${results.length!==1?'s':''}</div>` + results.map((r, i) => `
     <div class="search-result" onclick="searchActions[${i}]()">
       <div class="sr-type">${r.type} · <span class="badge badge-blue">${r.period}</span></div>
       <div class="sr-title">${r.title}</div>
@@ -2095,32 +2718,50 @@ function doSearch(q) {
 // KEYBOARD SHORTCUTS
 // ═══════════════════════════════════════════════════════
 const KB_HINTS = {
-  fc: '⌨️ <kbd>Space</kbd> flip &nbsp; <kbd>←→</kbd> navigate &nbsp; <kbd>G</kbd> got it &nbsp; <kbd>A</kbd> again',
-  quiz: '⌨️ <kbd>A B C D</kbd> answer &nbsp; <kbd>Enter</kbd> next question',
+  fc: '⌨️ <kbd>Space</kbd> flip &nbsp; <kbd>←→</kbd> navigate &nbsp; <kbd>G</kbd> got it &nbsp; <kbd>A</kbd> again &nbsp; <kbd>?</kbd> help',
+  quiz: '⌨️ <kbd>A–D</kbd> or <kbd>1–4</kbd> answer &nbsp; <kbd>Enter</kbd> next question',
+  boss: '⌨️ <kbd>A–D</kbd> or <kbd>1–4</kbd> answer &nbsp; <kbd>Enter</kbd> next question',
 };
+const kbShown = new Set();
 
 function kbHint(page) {
   const el = document.getElementById('kb-hint'); if (!el) return;
-  if (KB_HINTS[page]) {
+  if (KB_HINTS[page] && !kbShown.has(page) && matchMedia('(hover:hover)').matches) {
+    kbShown.add(page);
     el.innerHTML = KB_HINTS[page]; el.classList.add('on');
     setTimeout(() => el.classList.remove('on'), 4200);
   }
 }
 
+function answerKey(key) {
+  const k = key.toLowerCase();
+  let i = 'abcd'.indexOf(k);
+  if (i < 0) i = '1234'.indexOf(k);
+  return i;
+}
+
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeKB(); return; }
   const tag = document.activeElement.tagName;
-  if (['INPUT','TEXTAREA','SELECT'].includes(tag)) return;
+  if (['INPUT','TEXTAREA','SELECT'].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '?') { e.preventDefault(); openKB(); return; }
+  if (document.getElementById('kb-modal').classList.contains('on')) return;
   if (currentPage === 'fc') {
-    if (e.key === ' ') { e.preventDefault(); fcFlip(); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fcFlip(); }
     else if (e.key === 'ArrowRight') fcNext();
     else if (e.key === 'ArrowLeft') fcPrev();
     else if (e.key === 'g' || e.key === 'G') fcMark(1);
     else if (e.key === 'a' || e.key === 'A') fcMark(0);
   }
-  if (currentPage === 'quiz') {
-    const i = 'abcd'.indexOf(e.key.toLowerCase());
-    if (i >= 0 && !qAnswered) pickAnswer(i);
-    if (e.key === 'Enter' && qAnswered) { qIdx++; renderQuestion(); }
+  if (currentPage === 'quiz' && document.getElementById('qexp')) {
+    const i = answerKey(e.key);
+    if (i >= 0 && i < (qPool[qIdx]?.o.length || 4) && !qAnswered) pickAnswer(i);
+    if (e.key === 'Enter' && qAnswered) { e.preventDefault(); qIdx++; renderQuestion(); }
+  }
+  if (currentPage === 'boss' && document.getElementById('boss-exp')) {
+    const i = answerKey(e.key);
+    if (i >= 0 && !bossAnswered) pickBoss(i);
+    if (e.key === 'Enter' && bossAnswered) { e.preventDefault(); bossIdx++; renderBossQ(); }
   }
   if (e.key === '/' && currentPage !== 'srch') {
     e.preventDefault(); go('srch');
@@ -2131,14 +2772,7 @@ document.addEventListener('keydown', e => {
 // ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
-document.querySelector('.nav-btn').classList.add('on');
-fcPool = buildFCPool('All');
-if (fcPool.length) {
-  document.getElementById('fc-front-text').textContent = fcPool[0].q;
-  document.getElementById('fc-back-text').textContent = fcPool[0].a;
-  document.getElementById('fc-period-badge').textContent = fcPool[0].p;
-  document.getElementById('fc-counter').textContent = `Card 1 of ${fcPool.length}`;
-}
+go(location.hash.slice(1) || 'home', { fromHash: true });
 </script>
 </body>
 </html>
